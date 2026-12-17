@@ -1,0 +1,13 @@
+<section class="mx-auto my-8 max-w-lg rounded-3xl bg-white p-8 shadow-sm">
+  <h1 class="text-2xl font-bold">My profile</h1>
+  @if (user) {
+    <p class="mb-6 text-sm text-gray-500">{{user.email}}</p>
+    <form class="grid gap-4" #form="ngForm" (ngSubmit)="save()">
+      <label>First name <input class="block w-full rounded-lg border p-3" name="first" [(ngModel)]="user.firstName" maxlength="50" required></label>
+      <label>Last name <input class="block w-full rounded-lg border p-3" name="last" [(ngModel)]="user.lastName" maxlength="50" required></label>
+      <label>Phone <input class="block w-full rounded-lg border p-3" name="phone" [(ngModel)]="user.phone" pattern="[0-9]{10}" required></label>
+      <button class="rounded-xl bg-quickbite-800 p-3 text-white disabled:opacity-50" [disabled]="form.invalid">Save changes</button>
+    </form>
+  }
+  <p role="status" class="mt-4">{{message}}</p>
+</section>

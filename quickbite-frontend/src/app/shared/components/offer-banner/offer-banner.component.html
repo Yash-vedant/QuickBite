@@ -1,0 +1,56 @@
+<section
+  class="relative isolate overflow-hidden rounded-[2rem] bg-quickbite-900 shadow-card"
+>
+
+  <img
+    [src]="imageUrl"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-r from-quickbite-950 via-quickbite-900/90 to-quickbite-900/35"
+  ></div>
+
+  <div
+    class="relative grid min-h-[300px] items-center px-6 py-10 sm:px-10 lg:min-h-[340px] lg:px-14"
+  >
+
+    <div class="max-w-xl">
+
+      <span
+        class="inline-flex rounded-full border border-accent-300/30 bg-accent-300/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-200"
+      >
+        {{ eyebrow }}
+      </span>
+
+      <h2
+        class="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+      >
+        {{ title }}
+      </h2>
+
+      <p
+        class="mt-4 max-w-lg text-sm leading-7 text-white/70 sm:text-base"
+      >
+        {{ description }}
+      </p>
+
+      <button
+        type="button"
+        (click)="onAction()"
+        class="mt-7 inline-flex items-center gap-2 rounded-xl bg-accent-400 px-5 py-3 text-sm font-extrabold text-quickbite-900 transition hover:bg-accent-300"
+      >
+        {{ actionText }}
+
+        <span aria-hidden="true">
+          →
+        </span>
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

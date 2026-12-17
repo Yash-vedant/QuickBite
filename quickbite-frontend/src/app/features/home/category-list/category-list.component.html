@@ -1,0 +1,82 @@
+<section class="bg-[#f4f1e9] px-5 py-20 sm:px-8 lg:px-12">
+
+  <div class="mx-auto max-w-[1440px]">
+
+    <div class="mb-10 flex items-end justify-between gap-6">
+
+      <div>
+        <p
+          class="text-xs font-bold uppercase tracking-[0.22em] text-quickbite-500"
+        >
+          Discover by craving
+        </p>
+
+        <h2
+          class="mt-3 text-3xl font-bold tracking-[-0.03em] text-quickbite-900 sm:text-4xl"
+        >
+          What are you in the mood for?
+        </h2>
+
+        <p class="mt-3 max-w-xl text-sm leading-6 text-slate-500">
+          Start with a cuisine, a comfort food or simply follow your appetite.
+        </p>
+      </div>
+
+      <a
+        routerLink="/restaurants"
+        class="hidden rounded-full border border-quickbite-200 bg-white px-5 py-2.5 text-sm font-semibold text-quickbite-700 transition hover:border-quickbite-400 hover:bg-quickbite-50 sm:block"
+      >
+        View restaurants →
+      </a>
+
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+
+      @for (
+        category of categories;
+        track category.name
+      ) {
+
+        <a
+          routerLink="/restaurants"
+          [queryParams]="{ category: category.name }"
+          class="group relative overflow-hidden rounded-[1.7rem] bg-white shadow-soft ring-1 ring-black/[0.04] transition duration-500 hover:-translate-y-1.5 hover:shadow-card"
+        >
+
+          <div class="relative aspect-[0.9] overflow-hidden">
+
+            <img
+              [src]="category.image"
+              [alt]="category.name"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-quickbite-900/90 via-quickbite-900/10 to-transparent"
+            ></div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+
+              <h3 class="text-sm font-bold text-white sm:text-base">
+                {{ category.name }}
+              </h3>
+
+              <p class="mt-1 text-[11px] leading-4 text-white/65">
+                {{ category.description }}
+              </p>
+
+            </div>
+
+          </div>
+
+        </a>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

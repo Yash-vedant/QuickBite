@@ -1,0 +1,205 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --qb-bg: #f4f1e9;
+  --qb-surface: #ffffff;
+  --qb-green: #172821;
+  --qb-green-soft: #304e41;
+  --qb-green-muted: #527d6a;
+  --qb-amber: #d98724;
+  --qb-amber-light: #f3be63;
+  --qb-text: #172821;
+  --qb-text-muted: #66736d;
+  --qb-border: rgba(23, 40, 33, 0.09);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--qb-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(
+      circle at 8% 5%,
+      rgba(82, 125, 106, 0.07),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 92% 18%,
+      rgba(217, 135, 36, 0.06),
+      transparent 25rem
+    ),
+    var(--qb-bg);
+  color: var(--qb-text);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(217, 135, 36, 0.22);
+  color: var(--qb-green);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ebe8df;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9eaaa3;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6f8178;
+}
+
+@layer components {
+  .qb-section {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .qb-section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .qb-eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.22em] text-quickbite-500;
+  }
+
+  .qb-heading {
+    @apply text-3xl font-bold tracking-[-0.035em] text-quickbite-900 sm:text-4xl;
+  }
+
+  .qb-muted {
+    @apply text-sm leading-6 text-slate-500;
+  }
+
+  .qb-card {
+    @apply rounded-[1.5rem] bg-white ring-1 ring-black/[0.04] shadow-soft;
+  }
+
+  .qb-button-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-quickbite-800 px-5 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-quickbite-700 hover:shadow-card;
+  }
+
+  .qb-button-accent {
+    @apply inline-flex items-center justify-center rounded-xl bg-accent-400 px-5 py-3 text-sm font-bold text-quickbite-900 transition duration-300 hover:-translate-y-0.5 hover:bg-accent-300 hover:shadow-card;
+  }
+
+  .qb-button-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-quickbite-200 bg-white px-5 py-3 text-sm font-semibold text-quickbite-700 transition duration-300 hover:border-quickbite-300 hover:bg-quickbite-50;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-up {
+    animation: qb-fade-up 0.7s ease-out both;
+  }
+
+  .animate-fade-in {
+    animation: qb-fade-in 0.5s ease-out both;
+  }
+}
+
+@keyframes qb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes qb-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* QuickBite scroll performance test */
+
+html {
+  scroll-behavior: auto !important;
+}
+
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.blur-3xl,
+.blur-2xl {
+  filter: none !important;
+}

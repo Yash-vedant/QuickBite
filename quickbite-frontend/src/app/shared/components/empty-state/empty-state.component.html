@@ -1,0 +1,35 @@
+<div
+  class="flex min-h-[280px] w-full flex-col items-center justify-center rounded-[2rem] border border-dashed border-slate-200 bg-white px-6 py-12 text-center"
+>
+
+  <div
+    class="flex h-16 w-16 items-center justify-center rounded-3xl bg-quickbite-50 text-quickbite-600"
+  >
+    <span class="material-symbols-outlined text-3xl">
+      {{ icon }}
+    </span>
+  </div>
+
+  <h3
+    class="mt-5 text-lg font-extrabold tracking-tight text-slate-900"
+  >
+    {{ title }}
+  </h3>
+
+  <p
+    class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500"
+  >
+    {{ message }}
+  </p>
+
+  @if (actionText) {
+    <button
+      type="button"
+      (click)="onAction()"
+      class="mt-6 rounded-xl bg-quickbite-700 px-5 py-2.5 text-sm font-bold text-white shadow-soft transition hover:bg-quickbite-800"
+    >
+      {{ actionText }}
+    </button>
+  }
+
+</div>

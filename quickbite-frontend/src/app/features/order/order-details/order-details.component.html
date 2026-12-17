@@ -1,0 +1,321 @@
+<div class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-5xl">
+
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <a
+          routerLink="/orders"
+          class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-quickbite-600 transition hover:text-quickbite-800"
+        >
+          <span>←</span>
+          Back to orders
+        </a>
+
+        <h1 class="text-3xl font-black tracking-tight text-quickbite-900">
+          Order details
+        </h1>
+
+        <p
+          *ngIf="order"
+          class="mt-1 text-sm text-gray-500"
+        >
+          Order #{{ order.orderId.slice(0, 8).toUpperCase() }}
+        </p>
+      </div>
+
+      <a *ngIf="order?.status === 'DELIVERED'" [routerLink]="['/customer/invoice', order?.orderId]" class="font-bold text-quickbite-700">View invoice</a>
+      <button
+        *ngIf="canPay()"
+        type="button"
+        (click)="goToPayment()"
+        class="rounded-2xl bg-quickbite-700 px-6 py-3 text-sm font-bold text-white shadow-soft transition hover:bg-quickbite-800"
+      >
+        Payment details
+      </button>
+    </div>
+
+    <div
+      *ngIf="loading"
+      class="flex min-h-[400px] items-center justify-center rounded-4xl bg-white shadow-card"
+    >
+      <div class="text-center">
+        <div class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-quickbite-100 border-t-quickbite-700"></div>
+        <p class="text-sm font-medium text-gray-500">
+          Loading order...
+        </p>
+      </div>
+    </div>
+
+    <div
+      *ngIf="!loading && errorMessage"
+      class="rounded-4xl border border-red-100 bg-red-50 p-8 text-center"
+    >
+      <h2 class="text-lg font-bold text-red-800">
+        Something went wrong
+      </h2>
+
+      <p class="mt-2 text-sm text-red-600">
+        {{ errorMessage }}
+      </p>
+    </div>
+
+    <ng-container *ngIf="!loading && order">
+
+      <div class="mb-6 grid gap-4 sm:grid-cols-3">
+
+        <div class="rounded-3xl bg-white p-5 shadow-soft">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+            Order status
+          </p>
+
+          <div class="mt-3">
+            <app-status-badge [status]="order.status"></app-status-badge>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-white p-5 shadow-soft">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+            Payment
+          </p>
+
+          <p class="mt-2 text-lg font-black text-quickbite-900">
+            {{ order.paymentStatus }}
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white p-5 shadow-soft">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+            Total
+          </p>
+
+          <p class="mt-2 text-lg font-black text-quickbite-900">
+            {{ order.totalAmount | currency:'INR':'symbol':'1.2-2' }}
+          </p>
+        </div>
+
+      </div>
+
+      <div
+        *ngIf="order.status !== 'CANCELLED'"
+        class="mb-6 rounded-4xl bg-white p-6 shadow-card sm:p-8"
+      >
+        <div class="mb-7">
+          <h2 class="text-lg font-black text-quickbite-900">
+            Order progress
+          </h2>
+
+          <p class="mt-1 text-sm text-gray-500">
+            Follow your order from restaurant confirmation to delivery.
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-6">
+          <div
+            *ngFor="let status of orderStatuses; let last = last"
+            class="relative"
+          >
+            <div class="flex items-start gap-3 sm:block">
+
+              <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-black"
+                [ngClass]="
+                  isCompleted(status)
+                    ? 'bg-quickbite-700 text-white'
+                    : 'bg-gray-100 text-gray-400'
+                "
+              >
+                {{ orderStatuses.indexOf(status) + 1 }}
+              </div>
+
+              <div class="pt-1 sm:mt-3">
+                <p
+                  class="text-xs font-bold"
+                  [ngClass]="
+                    isCompleted(status)
+                      ? 'text-quickbite-800'
+                      : 'text-gray-400'
+                  "
+                >
+                  {{ getStatusLabel(status) }}
+                </p>
+              </div>
+
+            </div>
+
+            <div
+              *ngIf="!last"
+              class="hidden sm:block absolute left-10 right-[-20px] top-5 h-px"
+              [ngClass]="
+                isCompleted(orderStatuses[orderStatuses.indexOf(status) + 1])
+                  ? 'bg-quickbite-600'
+                  : 'bg-gray-200'
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        *ngIf="order.status === 'CANCELLED'"
+        class="mb-6 rounded-4xl border border-red-100 bg-red-50 p-6"
+      >
+        <h2 class="font-black text-red-800">
+          Order cancelled
+        </h2>
+
+        <p class="mt-1 text-sm text-red-600">
+          This order is no longer being processed.
+        </p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
+
+        <div class="rounded-4xl bg-white p-6 shadow-card sm:p-8">
+
+          <div class="mb-6 flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-black text-quickbite-900">
+                Items
+              </h2>
+
+              <p class="mt-1 text-sm text-gray-500">
+                {{ order.items.length }} item{{ order.items.length === 1 ? '' : 's' }}
+              </p>
+            </div>
+          </div>
+
+          <div class="divide-y divide-gray-100">
+
+            <div
+              *ngFor="let item of order.items"
+              class="flex items-center justify-between gap-4 py-5 first:pt-0 last:pb-0"
+            >
+              <div class="min-w-0">
+                <h3 class="truncate font-bold text-quickbite-900">
+                  {{ item.itemName }}
+                </h3>
+
+                <p class="mt-1 text-sm text-gray-500">
+                  {{ item.quantity }} ×
+                  {{ item.itemPrice | currency:'INR':'symbol':'1.2-2' }}
+                </p>
+              </div>
+
+              <p class="shrink-0 font-black text-quickbite-900">
+                {{ item.subtotal | currency:'INR':'symbol':'1.2-2' }}
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="space-y-6">
+
+          <div class="rounded-4xl bg-white p-6 shadow-card">
+            <h2 class="mb-5 text-lg font-black text-quickbite-900">
+              Bill summary
+            </h2>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-500">Subtotal</span>
+                <span class="font-semibold">
+                  {{ order.subtotal | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-gray-500">Delivery fee</span>
+                <span class="font-semibold">
+                  {{ order.deliveryFee | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-gray-500">Tax</span>
+                <span class="font-semibold">
+                  {{ order.tax | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div
+                *ngIf="order.discount > 0"
+                class="flex justify-between text-quickbite-700"
+              >
+                <span>Discount</span>
+                <span class="font-semibold">
+                  -{{ order.discount | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div class="my-4 border-t border-dashed border-gray-200"></div>
+
+              <div class="flex justify-between text-base">
+                <span class="font-black text-quickbite-900">
+                  Total
+                </span>
+
+                <span class="font-black text-quickbite-900">
+                  {{ order.totalAmount | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-4xl bg-white p-6 shadow-card">
+            <h2 class="mb-5 text-lg font-black text-quickbite-900">
+              Delivery details
+            </h2>
+
+            <div class="space-y-4 text-sm">
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+                  Address
+                </p>
+
+                <p class="mt-1 leading-6 text-gray-700">
+                  {{ order.deliveryAddress }}
+                </p>
+              </div>
+
+              <div *ngIf="order.deliveryPhone">
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+                  Phone
+                </p>
+
+                <p class="mt-1 font-semibold text-gray-700">
+                  {{ order.deliveryPhone }}
+                </p>
+              </div>
+
+              <div *ngIf="order.customerNote">
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+                  Note
+                </p>
+
+                <p class="mt-1 leading-6 text-gray-700">
+                  {{ order.customerNote }}
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <button
+            *ngIf="order.status === 'PLACED' || order.status === 'CONFIRMED'"
+            type="button"
+            (click)="cancelOrder()"
+            class="w-full rounded-2xl border border-red-200 bg-white px-5 py-3 text-sm font-bold text-red-600 transition hover:bg-red-50"
+          >
+            Cancel order
+          </button>
+
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+</div>

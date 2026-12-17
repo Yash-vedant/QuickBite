@@ -1,0 +1,146 @@
+<div class="min-h-screen bg-slate-50 text-slate-900">
+
+  <div class="flex min-h-screen">
+
+    <aside
+      class="hidden w-72 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col"
+    >
+
+      <div class="border-b border-slate-100 px-6 py-6">
+        <a
+          routerLink="/admin"
+          class="flex items-center gap-3"
+        >
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-2xl bg-quickbite-700 text-white"
+          >
+            <mat-icon>restaurant</mat-icon>
+          </div>
+
+          <div>
+            <p class="text-lg font-extrabold tracking-tight text-quickbite-900">
+              QuickBite
+            </p>
+            <p class="text-xs font-medium text-slate-400">
+              Administration
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="flex-1 space-y-1 px-4 py-6">
+
+        <a
+          routerLink="/admin"
+          routerLinkActive="bg-quickbite-50 text-quickbite-800"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+        >
+          <mat-icon class="!text-[21px]">dashboard</mat-icon>
+          Dashboard
+        </a>
+
+        <a
+          routerLink="/admin/users"
+          routerLinkActive="bg-quickbite-50 text-quickbite-800"
+          class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+        >
+          <mat-icon class="!text-[21px]">group</mat-icon>
+          Users
+        </a>
+
+        <a
+          routerLink="/admin/restaurants"
+          routerLinkActive="bg-quickbite-50 text-quickbite-800"
+          class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+        >
+          <mat-icon class="!text-[21px]">storefront</mat-icon>
+          Restaurants
+        </a>
+
+        <a
+          routerLink="/admin/orders"
+          routerLinkActive="bg-quickbite-50 text-quickbite-800"
+          class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+        >
+          <mat-icon class="!text-[21px]">receipt_long</mat-icon>
+          Orders
+        </a>
+
+        <a
+          routerLink="/admin/delivery-partners"
+          routerLinkActive="bg-quickbite-50 text-quickbite-800"
+          class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+        >
+          <mat-icon class="!text-[21px]">two_wheeler</mat-icon>
+          Delivery Partners
+        </a>
+
+        <a
+          routerLink="/admin/analytics"
+          routerLinkActive="bg-quickbite-50 text-quickbite-800"
+          class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+        >
+          <mat-icon class="!text-[21px]">analytics</mat-icon>
+          Analytics
+        </a>
+        <a class="block px-4 py-3 font-semibold" routerLink="/admin/support">Support tickets</a>
+        <a class="block px-4 py-3 font-semibold" routerLink="/admin/coupons">Coupons</a>
+
+      </nav>
+
+      <div class="border-t border-slate-100 p-4">
+
+        <a
+          routerLink="/"
+          class="mb-2 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-500 transition hover:bg-slate-50"
+        >
+          <mat-icon class="!text-[21px]">public</mat-icon>
+          Customer Website
+        </a>
+
+        <button
+          type="button"
+          (click)="logout()"
+          class="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold text-red-600 transition hover:bg-red-50"
+        >
+          <mat-icon class="!text-[21px]">logout</mat-icon>
+          Sign Out
+        </button>
+
+      </div>
+
+    </aside>
+
+    <div class="min-w-0 flex-1">
+
+      <header
+        class="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-5 backdrop-blur lg:px-8"
+      >
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            QuickBite
+          </p>
+          <h1 class="text-lg font-bold text-slate-900">
+            Admin Console
+          </h1>
+        </div>
+
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-quickbite-100 text-sm font-bold text-quickbite-800"
+        >
+          A
+        </div>
+
+      </header>
+
+      <main class="min-h-[calc(100vh-4rem)] p-5 lg:p-8">
+        <router-outlet></router-outlet>
+      </main>
+
+    </div>
+
+  </div>
+
+</div>

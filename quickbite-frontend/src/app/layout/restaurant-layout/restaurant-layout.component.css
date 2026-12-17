@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+mat-icon {
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+}

@@ -1,0 +1,220 @@
+<div
+  class="w-full overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-card"
+>
+
+  <div
+    class="flex items-center justify-between border-b border-slate-100 px-5 py-4"
+  >
+
+    <div>
+      <div class="flex items-center gap-2">
+
+        <h2 class="text-base font-extrabold text-slate-900">
+          Notifications
+        </h2>
+
+        @if (unreadCount > 0) {
+          <span
+            class="rounded-full bg-accent-100 px-2 py-0.5 text-[10px] font-extrabold text-accent-700"
+          >
+            {{ unreadCount }} new
+          </span>
+        }
+
+      </div>
+
+      <p class="mt-0.5 text-xs text-slate-400">
+        Updates about your QuickBite activity
+      </p>
+    </div>
+
+    <button
+      type="button"
+      aria-label="Close notifications"
+      class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+      (click)="close()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+  </div>
+
+
+  @if (notifications.length > 0 && unreadCount > 0) {
+
+    <div class="flex justify-end border-b border-slate-100 px-5 py-3">
+
+      <button
+        type="button"
+        [disabled]="markingAllAsRead"
+        class="text-xs font-bold text-quickbite-700 transition hover:text-quickbite-900 disabled:opacity-50"
+        (click)="markAllAsRead()"
+      >
+        {{ markingAllAsRead ? 'Updating...' : 'Mark all as read' }}
+      </button>
+
+    </div>
+
+  }
+
+
+  <div class="max-h-[30rem] overflow-y-auto">
+
+    @if (loading) {
+
+      <div class="flex flex-col items-center justify-center px-6 py-14">
+
+        <div
+          class="h-8 w-8 animate-spin rounded-full border-2 border-quickbite-100 border-t-quickbite-700"
+        ></div>
+
+        <p class="mt-4 text-sm text-slate-400">
+          Loading notifications...
+        </p>
+
+      </div>
+
+    } @else if (error) {
+
+      <div class="px-6 py-14 text-center">
+
+        <div
+          class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600"
+        >
+          <mat-icon>error_outline</mat-icon>
+        </div>
+
+        <p class="mt-4 text-sm font-bold text-slate-800">
+          Could not load notifications
+        </p>
+
+        <button
+          type="button"
+          class="mt-4 rounded-xl bg-quickbite-700 px-4 py-2 text-xs font-bold text-white"
+          (click)="loadNotifications()"
+        >
+          Try again
+        </button>
+
+      </div>
+
+    } @else if (notifications.length === 0) {
+
+      <div class="px-6 py-14 text-center">
+
+        <div
+          class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-quickbite-50 text-quickbite-600"
+        >
+          <mat-icon>notifications_none</mat-icon>
+        </div>
+
+        <p class="mt-4 text-sm font-bold text-slate-800">
+          You're all caught up
+        </p>
+
+        <p class="mx-auto mt-1 max-w-xs text-xs leading-5 text-slate-400">
+          New order and account updates will appear here.
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div>
+
+        @for (
+          notification of notifications;
+          track notification.notificationId
+        ) {
+
+          <div
+            class="group flex gap-3 border-b border-slate-100 px-5 py-4 transition last:border-b-0 hover:bg-slate-50"
+            [class.bg-quickbite-50]="!notification.read"
+          >
+
+            <div
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+              [class.bg-quickbite-100]="!notification.read"
+              [class.bg-slate-100]="notification.read"
+              [class.text-quickbite-700]="!notification.read"
+              [class.text-slate-400]="notification.read"
+            >
+              <mat-icon>
+                {{ getNotificationIcon(notification.type) }}
+              </mat-icon>
+            </div>
+
+            <div class="min-w-0 flex-1">
+
+              <div class="flex items-start justify-between gap-3">
+
+                <p
+                  class="text-sm font-bold text-slate-800"
+                >
+                  {{ notification.title }}
+                </p>
+
+                @if (!notification.read) {
+                  <span
+                    class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-500"
+                  ></span>
+                }
+
+              </div>
+
+              <p
+                class="mt-1 text-xs leading-5 text-slate-500"
+              >
+                {{ notification.message }}
+              </p>
+
+              <div class="mt-2 flex items-center justify-between gap-3">
+
+                <span class="text-[10px] text-slate-400">
+                  {{ formatDate(notification.createdAt) }}
+                </span>
+
+                @if (!notification.read) {
+
+                  <button
+                    type="button"
+                    class="text-[10px] font-bold text-quickbite-700 opacity-0 transition group-hover:opacity-100"
+                    (click)="markAsRead(notification)"
+                  >
+                    Mark as read
+                  </button>
+
+                }
+
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+
+  @if (!loading && !error && notifications.length > 0) {
+
+    <div
+      class="border-t border-slate-100 px-5 py-3 text-center"
+    >
+      <a
+        routerLink="/notifications"
+        class="text-xs font-bold text-quickbite-700 transition hover:text-quickbite-900"
+        (click)="close()"
+      >
+        View all notifications
+      </a>
+    </div>
+
+  }
+
+</div>

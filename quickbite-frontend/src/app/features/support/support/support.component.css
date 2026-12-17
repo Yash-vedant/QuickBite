@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(82, 125, 106, 0.22);
+  outline-offset: 2px;
+}
+
+textarea {
+  min-height: 130px;
+}
+
+select {
+  appearance: auto;
+}

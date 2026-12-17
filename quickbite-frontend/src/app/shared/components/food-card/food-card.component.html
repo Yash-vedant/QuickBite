@@ -1,0 +1,108 @@
+<article
+  class="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-quickbite-100 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-card"
+>
+
+  <div
+    class="relative h-52 overflow-hidden bg-quickbite-50"
+  >
+
+    <img
+      [src]="imageUrl"
+      [alt]="item.name"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      loading="lazy"
+    />
+
+    <div
+      class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent"
+    ></div>
+
+    @if (item.vegetarian) {
+      <span
+        class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-quickbite-700 shadow"
+      >
+        <span
+          class="h-2 w-2 rounded-full bg-quickbite-600"
+        ></span>
+
+        Vegetarian
+      </span>
+    }
+
+    <span
+      class="absolute bottom-4 left-4 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-extrabold text-quickbite-900 shadow"
+    >
+      {{ item.price | currency:'INR':'symbol':'1.0-0' }}
+    </span>
+
+    @if (!isAvailable) {
+      <div
+        class="absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[1px]"
+      >
+        <span
+          class="rounded-full bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-slate-700 shadow"
+        >
+          {{ item.status === 'OUT_OF_STOCK'
+            ? 'Out of stock'
+            : 'Currently unavailable' }}
+        </span>
+      </div>
+    }
+
+  </div>
+
+  <div class="flex flex-1 flex-col p-5">
+
+    <div class="flex-1">
+
+      <div class="flex items-start justify-between gap-3">
+
+        <h3
+          class="line-clamp-1 text-lg font-extrabold leading-6 text-quickbite-900"
+        >
+          {{ item.name }}
+        </h3>
+
+        <span
+          class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
+          [class.bg-quickbite-500]="isAvailable"
+          [class.bg-slate-300]="!isAvailable"
+          [attr.title]="isAvailable ? 'Available' : 'Unavailable'"
+        ></span>
+
+      </div>
+
+      @if (item.description) {
+        <p
+          class="mt-2 line-clamp-2 text-sm leading-6 text-slate-500"
+        >
+          {{ item.description }}
+        </p>
+      }
+
+    </div>
+
+    @if (showAddButton) {
+      <button
+        type="button"
+        [disabled]="!isAvailable"
+        (click)="handleAddToCart()"
+        class="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold transition"
+        [class.bg-quickbite-800]="isAvailable"
+        [class.text-white]="isAvailable"
+        [class.hover:bg-quickbite-700]="isAvailable"
+        [class.bg-quickbite-100]="!isAvailable"
+        [class.text-quickbite-400]="!isAvailable"
+        [class.cursor-not-allowed]="!isAvailable"
+      >
+        <mat-icon class="!h-5 !w-5 !text-[18px]">
+          {{ isAvailable ? 'add_shopping_cart' : 'block' }}
+        </mat-icon>
+
+        {{ isAvailable ? 'Add to cart' : 'Unavailable' }}
+      </button>
+    }
+
+  </div>
+
+</article>

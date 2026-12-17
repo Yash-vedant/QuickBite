@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+}

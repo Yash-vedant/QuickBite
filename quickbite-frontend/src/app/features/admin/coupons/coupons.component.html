@@ -1,0 +1,20 @@
+<main class="mx-auto max-w-4xl p-6">
+  <h1 class="text-3xl font-black">Coupons</h1>
+  <p class="my-4">New offers last 30 days and allow 100 uses.</p>
+  <form class="grid gap-3 rounded-2xl bg-white p-5 sm:grid-cols-2" #form="ngForm" (ngSubmit)="create()">
+    <label>Code <input name="code" class="block w-full rounded-lg border p-3" [(ngModel)]="code" required pattern="[a-zA-Z0-9]{3,20}"></label>
+    <label>Minimum order (₹) <input class="block w-full rounded-lg border p-3" type="number" name="minimum" [(ngModel)]="minimum" required min="1"></label>
+    <label>Discount (₹) <input class="block w-full rounded-lg border p-3" type="number" name="discount" [(ngModel)]="discount" min="1" [max]="minimum" required></label>
+    <button [disabled]="form.invalid" class="self-end rounded-xl bg-quickbite-800 p-3 text-white disabled:opacity-50">Create coupon</button>
+  </form>
+  <p role="status" class="my-4">{{message}}</p>
+  @for (coupon of coupons; track coupon.couponId) {
+    <article class="mb-3 rounded-2xl bg-white p-5">
+      <strong>{{coupon.code}}</strong> · {{coupon.status}} · {{coupon.usedCount}} uses
+      <p>{{coupon.description}}</p>
+      @if (coupon.status==='ACTIVE') {
+        <button class="mt-2 font-semibold text-red-700" (click)="deactivate(coupon.couponId)">Deactivate</button>
+      }
+    </article>
+  }
+</main>

@@ -1,0 +1,272 @@
+<section class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+
+  <div class="mx-auto max-w-6xl">
+
+    <!-- Back -->
+    <button
+      type="button"
+      (click)="goBack()"
+      class="mb-6 flex items-center gap-2 text-sm font-semibold
+             text-quickbite-700 transition hover:text-quickbite-900">
+
+      <mat-icon class="!h-5 !w-5 !text-[19px]">
+        arrow_back
+      </mat-icon>
+
+      Back to restaurants
+
+    </button>
+
+
+    <!-- Loading -->
+    @if (loading) {
+
+      <div
+        class="overflow-hidden rounded-[2rem] border border-quickbite-100
+               bg-white shadow-soft">
+
+        <div class="h-72 animate-pulse bg-quickbite-100"></div>
+
+        <div class="space-y-4 p-8">
+
+          <div class="h-8 w-1/2 animate-pulse rounded bg-quickbite-100"></div>
+
+          <div class="h-5 w-3/4 animate-pulse rounded bg-quickbite-100"></div>
+
+          <div class="h-5 w-1/3 animate-pulse rounded bg-quickbite-100"></div>
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- Error -->
+    @if (!loading && error) {
+
+      <div
+        class="rounded-[2rem] border border-red-100 bg-white p-12
+               text-center shadow-soft">
+
+        <div
+          class="mx-auto mb-5 flex h-16 w-16 items-center justify-center
+                 rounded-full bg-red-50 text-red-500">
+
+          <mat-icon>
+            error_outline
+          </mat-icon>
+
+        </div>
+
+        <h1 class="text-2xl font-bold text-quickbite-900">
+          Restaurant not found
+        </h1>
+
+        <p class="mt-2 text-sm text-quickbite-600">
+          We couldn't load this restaurant.
+        </p>
+
+        <button
+          type="button"
+          (click)="goBack()"
+          class="mt-6 rounded-full bg-quickbite-800 px-6 py-3
+                 text-sm font-semibold text-white">
+
+          Browse restaurants
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- Restaurant -->
+    @if (!loading && !error && restaurant) {
+
+      <article
+        class="overflow-hidden rounded-[2rem] border border-quickbite-100
+               bg-white shadow-soft">
+
+        <!-- Hero -->
+        <div class="relative h-72 overflow-hidden sm:h-96">
+
+          <img
+            [src]="getRestaurantImage()"
+            [alt]="restaurant.name"
+            class="h-full w-full object-cover">
+
+          <div
+            class="absolute inset-0 bg-gradient-to-t
+                   from-black/70 via-black/10 to-transparent">
+          </div>
+
+          <div
+            class="absolute bottom-0 left-0 right-0 p-6 text-white
+                   sm:p-10">
+
+            <span
+              class="inline-flex rounded-full bg-white/95 px-3 py-1
+                     text-xs font-bold uppercase tracking-wide
+                     text-quickbite-800">
+
+              {{ restaurant.status }}
+
+            </span>
+
+            <h1
+              class="mt-3 text-3xl font-bold sm:text-5xl">
+
+              {{ restaurant.name }}
+
+            </h1>
+
+          </div>
+
+        </div>
+
+
+        <!-- Details -->
+        <div class="p-6 sm:p-10">
+
+          <div
+            class="grid gap-8 lg:grid-cols-[1fr_300px]">
+
+            <div>
+
+              @if (restaurant.description) {
+
+                <div>
+                  <p
+                    class="text-sm font-semibold uppercase tracking-[0.15em]
+                           text-accent-600">
+
+                    About
+
+                  </p>
+
+                  <p
+                    class="mt-3 max-w-3xl text-base leading-7
+                           text-quickbite-600">
+
+                    {{ restaurant.description }}
+
+                  </p>
+                </div>
+
+              }
+
+
+              <div
+                class="mt-8 grid gap-4 sm:grid-cols-2">
+
+                <div
+                  class="rounded-2xl bg-[#f8f6f0] p-5">
+
+                  <mat-icon class="text-quickbite-600">
+                    location_on
+                  </mat-icon>
+
+                  <p class="mt-3 text-xs font-semibold uppercase
+                            tracking-wide text-quickbite-500">
+
+                    Address
+
+                  </p>
+
+                  <p class="mt-1 text-sm leading-6 text-quickbite-800">
+
+                    {{ restaurant.address }}
+
+                    @if (restaurant.city) {
+                      <br>{{ restaurant.city }}
+                    }
+
+                    @if (restaurant.state) {
+                      , {{ restaurant.state }}
+                    }
+
+                    @if (restaurant.pincode) {
+                      - {{ restaurant.pincode }}
+                    }
+
+                  </p>
+
+                </div>
+
+
+                @if (restaurant.phone) {
+
+                  <div
+                    class="rounded-2xl bg-[#f8f6f0] p-5">
+
+                    <mat-icon class="text-quickbite-600">
+                      phone
+                    </mat-icon>
+
+                    <p class="mt-3 text-xs font-semibold uppercase
+                              tracking-wide text-quickbite-500">
+
+                      Contact
+
+                    </p>
+
+                    <p class="mt-1 text-sm font-medium text-quickbite-800">
+                      {{ restaurant.phone }}
+                    </p>
+
+                  </div>
+
+                }
+
+              </div>
+
+            </div>
+
+
+            <!-- Action -->
+            <aside
+              class="h-fit rounded-3xl border border-quickbite-100
+                     bg-[#f8f6f0] p-6">
+
+              <p class="text-sm font-semibold text-quickbite-900">
+                Ready to order?
+              </p>
+
+              <p
+                class="mt-2 text-sm leading-6 text-quickbite-600">
+
+                Explore the restaurant's menu and choose your favourites.
+
+              </p>
+
+              <button
+                type="button"
+                (click)="viewMenu()"
+                class="mt-6 flex w-full items-center justify-center
+                       gap-2 rounded-2xl bg-quickbite-800 px-5 py-3.5
+                       text-sm font-bold text-white transition
+                       hover:bg-quickbite-700">
+
+                View menu
+
+                <mat-icon class="!h-5 !w-5 !text-[18px]">
+                  arrow_forward
+                </mat-icon>
+
+              </button>
+
+            </aside>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

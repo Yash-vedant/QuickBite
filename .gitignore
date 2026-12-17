@@ -1,0 +1,9 @@
+.env
+*.log
+__pycache__/
+.venv/
+*.jar
+.idea/
+.DS_Store
+
+application-original.yaml

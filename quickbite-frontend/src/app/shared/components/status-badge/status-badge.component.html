@@ -1,0 +1,37 @@
+<span
+  class="inline-flex items-center gap-1.5 rounded-full font-bold"
+  [class.px-2.5]="size === 'small'"
+  [class.py-1]="size === 'small'"
+  [class.text-[10px]]="size === 'small'"
+  [class.px-3]="size === 'medium'"
+  [class.py-1.5]="size === 'medium'"
+  [class.text-xs]="size === 'medium'"
+
+  [class.bg-quickbite-100]="tone === 'success'"
+  [class.text-quickbite-800]="tone === 'success'"
+
+  [class.bg-accent-100]="tone === 'warning'"
+  [class.text-accent-800]="tone === 'warning'"
+
+  [class.bg-red-50]="tone === 'danger'"
+  [class.text-red-700]="tone === 'danger'"
+
+  [class.bg-blue-50]="tone === 'info'"
+  [class.text-blue-700]="tone === 'info'"
+
+  [class.bg-slate-100]="tone === 'neutral'"
+  [class.text-slate-600]="tone === 'neutral'"
+>
+
+  <span
+    class="h-1.5 w-1.5 rounded-full"
+    [class.bg-quickbite-600]="tone === 'success'"
+    [class.bg-accent-600]="tone === 'warning'"
+    [class.bg-red-500]="tone === 'danger'"
+    [class.bg-blue-500]="tone === 'info'"
+    [class.bg-slate-400]="tone === 'neutral'"
+  ></span>
+
+  {{ displayLabel }}
+
+</span>

@@ -1,0 +1,81 @@
+<div
+  class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-[2px]"
+  role="presentation"
+  (click)="cancel()"
+>
+
+  <section
+    class="w-full max-w-md overflow-hidden rounded-[2rem] bg-white shadow-2xl"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title"
+    (click)="$event.stopPropagation()"
+  >
+
+    <div class="p-6 sm:p-7">
+
+      <div
+        class="flex h-12 w-12 items-center justify-center rounded-2xl"
+        [class.bg-red-50]="destructive"
+        [class.text-red-600]="destructive"
+        [class.bg-quickbite-50]="!destructive"
+        [class.text-quickbite-700]="!destructive"
+      >
+        <span class="material-symbols-outlined">
+          {{ destructive ? 'warning' : 'help' }}
+        </span>
+      </div>
+
+      <h2
+        class="mt-5 text-xl font-extrabold tracking-tight text-slate-900"
+      >
+        {{ title }}
+      </h2>
+
+      <p
+        class="mt-2 text-sm leading-6 text-slate-500"
+      >
+        {{ message }}
+      </p>
+
+    </div>
+
+    <div
+      class="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 p-5 sm:flex-row sm:justify-end"
+    >
+
+      <button
+        type="button"
+        [disabled]="loading"
+        (click)="cancel()"
+        class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {{ cancelText }}
+      </button>
+
+      <button
+        type="button"
+        [disabled]="loading"
+        (click)="confirm()"
+        class="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-60"
+        [class.bg-red-600]="destructive"
+        [class.hover:bg-red-700]="destructive"
+        [class.bg-quickbite-700]="!destructive"
+        [class.hover:bg-quickbite-800]="!destructive"
+      >
+
+        @if (loading) {
+          <span
+            class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+          ></span>
+        }
+
+        {{ loading ? 'Please wait...' : confirmText }}
+
+      </button>
+
+    </div>
+
+  </section>
+
+</div>

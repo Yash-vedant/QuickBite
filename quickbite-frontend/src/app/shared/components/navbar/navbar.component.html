@@ -1,0 +1,610 @@
+<header
+  class="sticky top-0 z-50 border-b border-quickbite-100/80 bg-white/95 backdrop-blur-xl"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <div class="flex h-20 items-center justify-between">
+
+      <!-- Brand -->
+      <a
+        routerLink="/"
+        class="group flex items-center gap-3"
+        (click)="closeMobileMenu()"
+      >
+
+        <div
+          class="flex h-11 w-11 items-center justify-center rounded-2xl bg-quickbite-800 text-white shadow-soft transition duration-200 group-hover:-rotate-3 group-hover:scale-105"
+        >
+          <mat-icon>
+            restaurant
+          </mat-icon>
+        </div>
+
+        <div class="hidden sm:block">
+
+          <div
+            class="text-xl font-bold tracking-tight text-quickbite-900"
+          >
+            Quick<span class="text-accent-500">Bite</span>
+          </div>
+
+          <div
+            class="text-[10px] font-medium uppercase tracking-[0.18em] text-quickbite-500"
+          >
+            Food. Fast. Fresh.
+          </div>
+
+        </div>
+
+      </a>
+
+
+      <!-- Desktop Navigation -->
+      <nav
+        class="hidden items-center gap-1 lg:flex"
+      >
+
+        <!-- Home -->
+        <a
+          routerLink="/"
+          routerLinkActive="!bg-quickbite-50 !text-quickbite-800"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-quickbite-50 hover:text-quickbite-800"
+        >
+          Home
+        </a>
+
+        <!-- Restaurants -->
+        <a
+          routerLink="/restaurants"
+          routerLinkActive="!bg-quickbite-50 !text-quickbite-800"
+          class="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-quickbite-50 hover:text-quickbite-800"
+        >
+          Restaurants
+        </a>
+
+        <!-- Customer Links -->
+        @if (isLoggedIn && role === 'CUSTOMER') {
+
+          <!-- Favorites -->
+          <a
+            routerLink="/customer/favorites"
+            routerLinkActive="!bg-quickbite-50 !text-quickbite-800"
+            class="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-quickbite-50 hover:text-quickbite-800"
+          >
+            Favorites
+          </a>
+
+          <!-- Orders -->
+          <a
+            routerLink="/customer/orders"
+            routerLinkActive="!bg-quickbite-50 !text-quickbite-800"
+            class="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-quickbite-50 hover:text-quickbite-800"
+          >
+            Orders
+          </a>
+
+        }
+
+      </nav>
+
+
+      <!-- Desktop Actions -->
+      <div
+        class="hidden items-center gap-2 lg:flex"
+      >
+
+        <!-- Search -->
+        <button
+          mat-icon-button
+          aria-label="Search restaurants"
+          class="!text-quickbite-700"
+          routerLink="/restaurants"
+        >
+          <mat-icon>
+            search
+          </mat-icon>
+        </button>
+
+
+        <!-- LOGGED IN -->
+        @if (isLoggedIn) {
+
+          <!-- Notifications -->
+          <button
+            mat-icon-button
+            aria-label="Notifications"
+            class="!text-quickbite-700"
+            routerLink="/customer/notifications"
+            [matBadge]="notificationCount"
+            [matBadgeHidden]="notificationCount === 0"
+            matBadgeColor="warn"
+            matBadgeSize="small"
+          >
+            <mat-icon>
+              notifications_none
+            </mat-icon>
+          </button>
+
+
+          <!-- Cart -->
+          @if (role === 'CUSTOMER') {
+
+            <button
+              mat-icon-button
+              aria-label="Shopping cart"
+              class="!text-quickbite-700"
+              routerLink="/customer/cart"
+              [matBadge]="cartItemCount"
+              [matBadgeHidden]="cartItemCount === 0"
+              matBadgeColor="warn"
+              matBadgeSize="small"
+            >
+              <mat-icon>
+                shopping_bag
+              </mat-icon>
+            </button>
+
+          }
+
+
+          <!-- Profile -->
+          <button
+            mat-button
+            [matMenuTriggerFor]="profileMenu"
+            class="!ml-2 !h-11 !rounded-xl !px-2 !normal-case"
+          >
+
+            <div class="flex items-center gap-2">
+
+              <div
+                class="flex h-9 w-9 items-center justify-center rounded-xl bg-quickbite-100 text-xs font-bold text-quickbite-800"
+              >
+                {{ initials }}
+              </div>
+
+              <div class="hidden text-left xl:block">
+
+                <div
+                  class="max-w-32 truncate text-sm font-semibold text-quickbite-900"
+                >
+                  {{ displayName }}
+                </div>
+
+                <div
+                  class="text-[10px] font-medium uppercase tracking-wide text-quickbite-500"
+                >
+                  {{ role }}
+                </div>
+
+              </div>
+
+              <mat-icon class="!text-slate-400">
+                expand_more
+              </mat-icon>
+
+            </div>
+
+          </button>
+
+
+          <!-- Profile Menu -->
+          <mat-menu
+            #profileMenu="matMenu"
+            xPosition="before"
+          >
+
+            <div class="min-w-64 px-4 py-3">
+
+              <p
+                class="m-0 text-sm font-semibold text-quickbite-900"
+              >
+                {{ displayName }}
+              </p>
+
+              <p
+                class="m-0 mt-1 truncate text-xs text-slate-500"
+              >
+                {{ user?.email }}
+              </p>
+
+              <p
+                class="m-0 mt-1 text-[10px] font-medium uppercase tracking-wide text-quickbite-500"
+              >
+                {{ role }}
+              </p>
+
+            </div>
+
+
+            <mat-divider></mat-divider>
+
+
+            <!-- Dashboard -->
+            <button
+              mat-menu-item
+              type="button"
+              (click)="goToDashboard()"
+            >
+              <mat-icon>
+                dashboard
+              </mat-icon>
+
+              <span>
+                {{ dashboardLabel }}
+              </span>
+            </button>
+
+
+            <!-- Customer Support -->
+            @if (role === 'CUSTOMER') {
+
+              <button
+                mat-menu-item
+                type="button"
+                routerLink="/customer/support"
+              >
+                <mat-icon>
+                  help_outline
+                </mat-icon>
+
+                <span>
+                  Help & Support
+                </span>
+              </button>
+
+            }
+
+
+            <!-- Coupons -->
+            @if (role === 'CUSTOMER') {
+
+              <button
+                mat-menu-item
+                type="button"
+                routerLink="/coupons"
+              >
+                <mat-icon>
+                  local_offer
+                </mat-icon>
+
+                <span>
+                  Offers & Coupons
+                </span>
+              </button>
+
+            }
+
+
+            <mat-divider></mat-divider>
+
+
+            <!-- LOGOUT -->
+            <button
+              mat-menu-item
+              type="button"
+              (click)="logout()"
+            >
+              <mat-icon>
+                logout
+              </mat-icon>
+
+              <span>
+                Sign out
+              </span>
+            </button>
+
+          </mat-menu>
+
+
+        } @else {
+
+          <!-- LOGGED OUT -->
+
+          <a
+            routerLink="/login"
+            class="rounded-xl px-4 py-2.5 text-sm font-semibold text-quickbite-700 transition hover:bg-quickbite-50"
+          >
+            Sign in
+          </a>
+
+          <a
+            routerLink="/register"
+            class="rounded-xl bg-quickbite-800 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-quickbite-700 hover:shadow-card"
+          >
+            Get started
+          </a>
+
+        }
+
+      </div>
+
+
+      <!-- Mobile Actions -->
+      <div
+        class="flex items-center gap-1 lg:hidden"
+      >
+
+        @if (isLoggedIn) {
+
+          <!-- Mobile notification -->
+          <button
+            mat-icon-button
+            aria-label="Notifications"
+            class="!text-quickbite-700"
+            routerLink="/customer/notifications"
+            [matBadge]="notificationCount"
+            [matBadgeHidden]="notificationCount === 0"
+            matBadgeColor="warn"
+            matBadgeSize="small"
+          >
+            <mat-icon>
+              notifications_none
+            </mat-icon>
+          </button>
+
+
+          <!-- Mobile cart -->
+          @if (role === 'CUSTOMER') {
+
+            <button
+              mat-icon-button
+              aria-label="Shopping cart"
+              class="!text-quickbite-700"
+              routerLink="/customer/cart"
+              [matBadge]="cartItemCount"
+              [matBadgeHidden]="cartItemCount === 0"
+              matBadgeColor="warn"
+              matBadgeSize="small"
+            >
+              <mat-icon>
+                shopping_bag
+              </mat-icon>
+            </button>
+
+          }
+
+        }
+
+
+        <!-- Mobile menu button -->
+        <button
+          mat-icon-button
+          [attr.aria-expanded]="mobileMenuOpen"
+          aria-label="Toggle navigation menu"
+          class="!text-quickbite-700"
+          (click)="toggleMobileMenu()"
+        >
+          <mat-icon>
+            {{ mobileMenuOpen ? 'close' : 'menu' }}
+          </mat-icon>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Mobile Navigation -->
+    @if (mobileMenuOpen) {
+
+      <nav
+        class="border-t border-quickbite-100 py-4 lg:hidden"
+      >
+
+        <div class="flex flex-col gap-1">
+
+          <!-- Home -->
+          <a
+            routerLink="/"
+            routerLinkActive="bg-quickbite-50 text-quickbite-800"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+            (click)="closeMobileMenu()"
+          >
+            Home
+          </a>
+
+
+          <!-- Restaurants -->
+          <a
+            routerLink="/restaurants"
+            routerLinkActive="bg-quickbite-50 text-quickbite-800"
+            class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700"
+            (click)="closeMobileMenu()"
+          >
+            Restaurants
+          </a>
+
+
+          <!-- Customer Navigation -->
+          @if (isLoggedIn && role === 'CUSTOMER') {
+
+            <!-- Favorites -->
+            <a
+              routerLink="/customer/favorites"
+              routerLinkActive="bg-quickbite-50 text-quickbite-800"
+              class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700"
+              (click)="closeMobileMenu()"
+            >
+              Favorites
+            </a>
+
+
+            <!-- Orders -->
+            <a
+              routerLink="/customer/orders"
+              routerLinkActive="bg-quickbite-50 text-quickbite-800"
+              class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700"
+              (click)="closeMobileMenu()"
+            >
+              My Orders
+            </a>
+
+
+            <!-- Notifications -->
+            <a
+              routerLink="/customer/notifications"
+              routerLinkActive="bg-quickbite-50 text-quickbite-800"
+              class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-700"
+              (click)="closeMobileMenu()"
+            >
+              <span>
+                Notifications
+              </span>
+
+              @if (notificationCount > 0) {
+                <span
+                  class="rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white"
+                >
+                  {{ notificationCount }}
+                </span>
+              }
+            </a>
+
+
+            <!-- Cart -->
+            <a
+              routerLink="/customer/cart"
+              routerLinkActive="bg-quickbite-50 text-quickbite-800"
+              class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-700"
+              (click)="closeMobileMenu()"
+            >
+              <span>
+                Cart
+              </span>
+
+              @if (cartItemCount > 0) {
+                <span
+                  class="rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white"
+                >
+                  {{ cartItemCount }}
+                </span>
+              }
+            </a>
+
+
+            <!-- Support -->
+            <a
+              routerLink="/customer/support"
+              routerLinkActive="bg-quickbite-50 text-quickbite-800"
+              class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700"
+              (click)="closeMobileMenu()"
+            >
+              Help & Support
+            </a>
+
+
+            <!-- Coupons -->
+            <a
+              routerLink="/coupons"
+              routerLinkActive="bg-quickbite-50 text-quickbite-800"
+              class="rounded-xl px-4 py-3 text-sm font-medium text-slate-700"
+              (click)="closeMobileMenu()"
+            >
+              Offers & Coupons
+            </a>
+
+          }
+
+
+          <!-- LOGGED IN MOBILE -->
+          @if (isLoggedIn) {
+
+            <div
+              class="mt-2 rounded-xl bg-quickbite-50 px-4 py-3"
+            >
+
+              <div class="flex items-center gap-3">
+
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-xl bg-quickbite-100 text-xs font-bold text-quickbite-800"
+                >
+                  {{ initials }}
+                </div>
+
+                <div class="min-w-0">
+
+                  <div
+                    class="truncate text-sm font-semibold text-quickbite-900"
+                  >
+                    {{ displayName }}
+                  </div>
+
+                  <div
+                    class="text-[10px] font-medium uppercase tracking-wide text-quickbite-500"
+                  >
+                    {{ role }}
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Dashboard -->
+            <button
+              type="button"
+              class="rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-700"
+              (click)="goToDashboard(); closeMobileMenu()"
+            >
+              {{ dashboardLabel }}
+            </button>
+
+
+            <!-- Logout -->
+            <button
+              type="button"
+              class="mt-2 rounded-xl bg-red-50 px-4 py-3 text-left text-sm font-semibold text-red-600"
+              (click)="logout()"
+            >
+              <span class="flex items-center gap-2">
+
+                <mat-icon class="!text-[20px]">
+                  logout
+                </mat-icon>
+
+                Sign out
+
+              </span>
+            </button>
+
+
+          } @else {
+
+            <!-- LOGGED OUT MOBILE -->
+
+            <div
+              class="mt-2 grid grid-cols-2 gap-2 border-t border-quickbite-100 pt-4"
+            >
+
+              <a
+                routerLink="/login"
+                class="rounded-xl border border-quickbite-200 px-4 py-3 text-center text-sm font-semibold text-quickbite-700"
+                (click)="closeMobileMenu()"
+              >
+                Sign in
+              </a>
+
+              <a
+                routerLink="/register"
+                class="rounded-xl bg-quickbite-800 px-4 py-3 text-center text-sm font-semibold text-white"
+                (click)="closeMobileMenu()"
+              >
+                Get started
+              </a>
+
+            </div>
+
+          }
+
+        </div>
+
+      </nav>
+
+    }
+
+  </div>
+</header>

@@ -1,0 +1,253 @@
+<section class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+
+  <div class="mx-auto max-w-7xl">
+
+    <nav class="mb-6 flex flex-wrap gap-6 font-bold text-quickbite-700">
+      <a href="/">QuickBite</a><a href="/customer/orders">My orders</a>
+      <a href="/customer/addresses">Addresses</a><a href="/customer/cart">Cart</a>
+    </nav>
+    <form class="mb-6 flex gap-2" (submit)="$event.preventDefault(); term=field.value.trim(); loadRestaurants()">
+      <input #field [value]="term" placeholder="Search restaurants or dishes" aria-label="Search" class="min-w-0 flex-1 rounded-xl bg-white p-3">
+      <button class="rounded-xl bg-quickbite-800 px-6 font-bold text-white">Search</button>
+    </form>
+    <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+
+      <div>
+        <p
+          class="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-accent-600">
+          Discover
+        </p>
+
+        <h1
+          class="text-3xl font-bold tracking-tight text-quickbite-900 sm:text-4xl">
+          Restaurants near you
+        </h1>
+
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-quickbite-600 sm:text-base">
+          Explore restaurants, discover new flavours and find something
+          worth ordering today.
+        </p>
+      </div>
+
+      <div
+        class="flex items-center gap-2 rounded-full border border-quickbite-100
+               bg-white px-4 py-2 text-sm text-quickbite-600 shadow-soft">
+
+        <mat-icon class="!h-5 !w-5 !text-[20px]">
+          restaurant
+        </mat-icon>
+
+        <span>
+          {{ restaurants.length }} restaurants
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- Loading -->
+    @if (loading) {
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+        @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+
+          <div
+            class="overflow-hidden rounded-3xl border border-quickbite-100
+                   bg-white shadow-soft">
+
+            <div class="h-52 animate-pulse bg-quickbite-100"></div>
+
+            <div class="space-y-3 p-5">
+              <div class="h-5 w-3/4 animate-pulse rounded bg-quickbite-100"></div>
+              <div class="h-4 w-full animate-pulse rounded bg-quickbite-100"></div>
+              <div class="h-4 w-1/2 animate-pulse rounded bg-quickbite-100"></div>
+            </div>
+
+          </div>
+        }
+
+      </div>
+    }
+
+
+    <!-- Error -->
+    @if (!loading && error) {
+
+      <div
+        class="rounded-3xl border border-red-100 bg-white p-10 text-center shadow-soft">
+
+        <div
+          class="mx-auto mb-4 flex h-14 w-14 items-center justify-center
+                 rounded-full bg-red-50 text-red-500">
+
+          <mat-icon>
+            cloud_off
+          </mat-icon>
+
+        </div>
+
+        <h2 class="text-xl font-semibold text-quickbite-900">
+          We couldn't load restaurants
+        </h2>
+
+        <p class="mx-auto mt-2 max-w-md text-sm text-quickbite-600">
+          Something went wrong while loading restaurants.
+          Please try again.
+        </p>
+
+        <button
+          type="button"
+          (click)="loadRestaurants()"
+          class="mt-6 rounded-full bg-quickbite-800 px-6 py-3
+                 text-sm font-semibold text-white transition
+                 hover:bg-quickbite-700">
+
+          Try again
+
+        </button>
+
+      </div>
+    }
+
+
+    <!-- Empty -->
+    @if (!loading && !error && restaurants.length === 0) {
+
+      <div
+        class="rounded-3xl border border-quickbite-100 bg-white p-12
+               text-center shadow-soft">
+
+        <div
+          class="mx-auto mb-5 flex h-16 w-16 items-center justify-center
+                 rounded-full bg-accent-50 text-accent-600">
+
+          <mat-icon>
+            restaurant
+          </mat-icon>
+
+        </div>
+
+        <h2 class="text-xl font-semibold text-quickbite-900">
+          No restaurants available
+        </h2>
+
+        <p class="mt-2 text-sm text-quickbite-600">
+          Try a different search or clear the search box.
+        </p>
+
+      </div>
+    }
+
+
+    <!-- Restaurants -->
+    @if (!loading && !error && restaurants.length > 0) {
+
+      <div
+        class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+        @for (
+          restaurant of restaurants;
+          track restaurant.restaurantId
+        ) {
+
+          <article
+            class="group overflow-hidden rounded-3xl border border-quickbite-100
+                   bg-white shadow-soft transition duration-300
+                   hover:-translate-y-1 hover:shadow-card">
+
+            <!-- Image -->
+            <div class="relative h-52 overflow-hidden">
+
+              <img
+                [src]="getRestaurantImage(restaurant)"
+                [alt]="restaurant.name"
+                class="h-full w-full object-cover transition duration-500
+                       group-hover:scale-105">
+
+              <div
+                class="absolute inset-x-0 bottom-0 h-24
+                       bg-gradient-to-t from-black/60 to-transparent">
+              </div>
+
+              <span
+                class="absolute left-4 top-4 rounded-full bg-white/95
+                       px-3 py-1 text-xs font-semibold text-quickbite-800
+                       shadow">
+
+                {{ restaurant.status }}
+
+              </span>
+
+              <div
+                class="absolute bottom-4 left-4 right-4 text-white">
+
+                <h2 class="text-xl font-bold">
+                  {{ restaurant.name }}
+                </h2>
+
+              </div>
+
+            </div>
+
+
+            <!-- Content -->
+            <div class="p-5">
+
+              @if (restaurant.description) {
+
+                <p
+                  class="line-clamp-2 text-sm leading-6 text-quickbite-600">
+
+                  {{ restaurant.description }}
+
+                </p>
+
+              }
+
+              <div
+                class="mt-4 flex items-start gap-2 text-sm text-quickbite-600">
+
+                <mat-icon class="!h-5 !w-5 !text-[19px]">
+                  location_on
+                </mat-icon>
+
+                <span>
+                  {{ restaurant.city || 'Local area' }}
+                  @if (restaurant.state) {
+                    , {{ restaurant.state }}
+                  }
+                </span>
+
+              </div>
+
+              <button
+                type="button"
+                (click)="viewRestaurant(restaurant.restaurantId)"
+                class="mt-5 flex w-full items-center justify-center gap-2
+                       rounded-2xl bg-quickbite-800 px-4 py-3
+                       text-sm font-semibold text-white transition
+                       hover:bg-quickbite-700">
+
+                View restaurant
+
+                <mat-icon class="!h-5 !w-5 !text-[18px]">
+                  arrow_forward
+                </mat-icon>
+
+              </button>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

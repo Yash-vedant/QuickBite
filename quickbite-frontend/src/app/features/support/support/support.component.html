@@ -1,0 +1,305 @@
+<section class="min-h-[calc(100vh-5rem)] bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-6xl">
+
+    <div class="mb-8">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-accent-600">
+        QuickBite care
+      </p>
+
+      <h1 class="mt-2 text-3xl font-black tracking-tight text-quickbite-900 sm:text-4xl">
+        {{ isAdmin ? 'Support center' : 'How can we help?' }}
+      </h1>
+
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-gray-500">
+        {{
+          isAdmin
+            ? 'Review customer support requests and keep every issue moving toward resolution.'
+            : 'Tell us what happened and our support team will help you resolve it.'
+        }}
+      </p>
+    </div>
+
+    <div
+      *ngIf="errorMessage"
+      class="mb-6 rounded-2xl border border-red-100 bg-red-50 px-5 py-4 text-sm font-medium text-red-700"
+    >
+      {{ errorMessage }}
+    </div>
+
+    <div
+      *ngIf="!isAdmin"
+      class="mb-8 rounded-4xl bg-white p-5 shadow-card sm:p-7"
+    >
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-quickbite-500">
+          New request
+        </p>
+
+        <h2 class="mt-1 text-xl font-black text-quickbite-900">
+          Create a support ticket
+        </h2>
+      </div>
+
+      <form
+        [formGroup]="ticketForm"
+        (ngSubmit)="submitTicket()"
+        class="space-y-6"
+      >
+
+        <div class="grid gap-6 md:grid-cols-2">
+
+          <div>
+            <label
+              for="subject"
+              class="mb-2 block text-sm font-bold text-quickbite-900"
+            >
+              Subject
+            </label>
+
+            <input
+              id="subject"
+              type="text"
+              formControlName="subject"
+              maxlength="100"
+              placeholder="What do you need help with?"
+              class="w-full rounded-2xl border bg-white px-4 py-3 text-sm text-quickbite-900 outline-none transition placeholder:text-gray-400 focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+              [class.border-red-300]="isFieldInvalid('subject')"
+              [class.border-gray-200]="!isFieldInvalid('subject')"
+            />
+
+            <p
+              *ngIf="isFieldInvalid('subject')"
+              class="mt-2 text-xs font-medium text-red-600"
+            >
+              Subject is required and must be within 100 characters.
+            </p>
+          </div>
+
+          <div>
+            <label
+              for="category"
+              class="mb-2 block text-sm font-bold text-quickbite-900"
+            >
+              Category
+            </label>
+
+            <select
+              id="category"
+              formControlName="category"
+              class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-quickbite-900 outline-none transition focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+            >
+              <option
+                *ngFor="let category of categories"
+                [value]="category.value"
+              >
+                {{ category.label }}
+              </option>
+            </select>
+          </div>
+
+        </div>
+
+        <div>
+          <label
+            for="orderId"
+            class="mb-2 block text-sm font-bold text-quickbite-900"
+          >
+            Order ID
+            <span class="font-normal text-gray-400">
+              (optional)
+            </span>
+          </label>
+
+          <input
+            id="orderId"
+            type="text"
+            formControlName="orderId"
+            placeholder="Paste the order ID if your issue is related to an order"
+            class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-quickbite-900 outline-none transition placeholder:text-gray-400 focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+          />
+        </div>
+
+        <div>
+          <label
+            for="description"
+            class="mb-2 block text-sm font-bold text-quickbite-900"
+          >
+            Description
+          </label>
+
+          <textarea
+            id="description"
+            rows="5"
+            maxlength="1000"
+            formControlName="description"
+            placeholder="Explain what happened and how we can help..."
+            class="w-full resize-none rounded-2xl border bg-white px-4 py-3 text-sm leading-6 text-quickbite-900 outline-none transition placeholder:text-gray-400 focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+            [class.border-red-300]="isFieldInvalid('description')"
+            [class.border-gray-200]="!isFieldInvalid('description')"
+          ></textarea>
+
+          <p
+            *ngIf="isFieldInvalid('description')"
+            class="mt-2 text-xs font-medium text-red-600"
+          >
+            Description is required and must be within 1000 characters.
+          </p>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            [disabled]="ticketForm.invalid || submitting"
+            class="inline-flex min-w-40 items-center justify-center gap-2 rounded-2xl bg-quickbite-700 px-6 py-3 text-sm font-black text-white transition hover:bg-quickbite-800 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <span
+              *ngIf="submitting"
+              class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+            ></span>
+
+            {{ submitting ? 'Submitting...' : 'Create ticket' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="mb-5 flex items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-black text-quickbite-900">
+          {{ isAdmin ? 'Customer tickets' : 'Your tickets' }}
+        </h2>
+
+        <p class="mt-1 text-sm text-gray-500">
+          {{ tickets.length }}
+          {{ tickets.length === 1 ? 'ticket' : 'tickets' }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="loadTickets()"
+        class="rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-quickbite-700 shadow-sm transition hover:bg-quickbite-50"
+      >
+        Refresh
+      </button>
+    </div>
+
+    <div
+      *ngIf="loading"
+      class="flex min-h-[280px] items-center justify-center rounded-4xl bg-white shadow-card"
+    >
+      <div class="text-center">
+        <div
+          class="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-4 border-quickbite-100 border-t-quickbite-700"
+        ></div>
+
+        <p class="text-sm font-medium text-gray-500">
+          Loading support tickets...
+        </p>
+      </div>
+    </div>
+
+    <div
+      *ngIf="!loading && tickets.length === 0"
+      class="rounded-4xl bg-white px-6 py-14 text-center shadow-card"
+    >
+      <div
+        class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-quickbite-50 text-xl"
+      >
+        💬
+      </div>
+
+      <h3 class="mt-4 text-lg font-black text-quickbite-900">
+        No support tickets yet
+      </h3>
+
+      <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
+        {{
+          isAdmin
+            ? 'There are currently no support requests to review.'
+            : 'If something goes wrong with your QuickBite experience, create a ticket above.'
+        }}
+      </p>
+    </div>
+
+    <div
+      *ngIf="!loading && tickets.length > 0"
+      class="space-y-4"
+    >
+
+      <article
+        *ngFor="let ticket of tickets"
+        class="rounded-3xl bg-white p-5 shadow-card transition hover:shadow-soft sm:p-6"
+      >
+
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+
+          <div class="min-w-0 flex-1">
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class="rounded-full px-3 py-1 text-xs font-bold"
+                [ngClass]="getStatusClasses(ticket.status)"
+              >
+                {{ getStatusLabel(ticket.status) }}
+              </span>
+
+              <span class="rounded-full bg-quickbite-50 px-3 py-1 text-xs font-bold text-quickbite-700">
+                {{ getCategoryLabel(ticket.category) }}
+              </span>
+
+              <span
+                *ngIf="ticket.orderId"
+                class="rounded-full bg-gray-100 px-3 py-1 text-xs font-bold text-gray-600"
+              >
+                Order: {{ ticket.orderId }}
+              </span>
+            </div>
+
+            <h3 class="mt-4 text-lg font-black text-quickbite-900">
+              {{ ticket.subject }}
+            </h3>
+
+            <p class="mt-2 whitespace-pre-line text-sm leading-6 text-gray-600">
+              {{ ticket.description }}
+            </p>
+
+            <p class="mt-4 text-xs font-medium text-gray-400">
+              Created {{ getRelativeTime(ticket.createdAt) }}
+            </p>
+
+          </div>
+
+          <div
+            *ngIf="isAdmin"
+            class="w-full lg:w-52"
+          >
+            <label
+              class="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-400"
+            >
+              Update status
+            </label>
+
+            <select
+              [value]="ticket.status"
+              (change)="updateTicketStatus(ticket, $any($event.target).value)"
+              class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm font-bold text-quickbite-800 outline-none focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+            >
+              <option
+                *ngFor="let status of statuses"
+                [value]="status"
+              >
+                {{ getStatusLabel(status) }}
+              </option>
+            </select>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+</section>

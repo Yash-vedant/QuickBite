@@ -1,0 +1,66 @@
+<button
+  type="button"
+  (click)="select()"
+  class="group flex w-full flex-col items-center gap-3 text-center focus:outline-none"
+  [attr.aria-label]="'Browse ' + name"
+>
+
+  <div
+    class="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-[2rem] border transition duration-300 sm:h-28 sm:w-28"
+    [class.border-quickbite-600]="active"
+    [class.bg-quickbite-100]="active"
+    [class.border-slate-200]="!active"
+    [class.bg-white]="!active"
+    [class.shadow-card]="active"
+  >
+
+    @if (imageUrl) {
+      <img
+        [src]="imageUrl"
+        [alt]="name"
+        class="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+      />
+
+      <div
+        class="absolute inset-0 bg-black/5 transition group-hover:bg-black/0"
+      ></div>
+    } @else {
+      <span
+        class="material-symbols-outlined text-3xl text-quickbite-600"
+      >
+        {{ icon }}
+      </span>
+    }
+
+    @if (active) {
+      <span
+        class="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-quickbite-700 text-white shadow-sm"
+      >
+        <span class="material-symbols-outlined text-[15px]">
+          check
+        </span>
+      </span>
+    }
+
+  </div>
+
+  <div class="min-w-0">
+
+    <p
+      class="truncate text-sm font-bold transition"
+      [class.text-quickbite-800]="active"
+      [class.text-slate-700]="!active"
+      [class.group-hover:text-quickbite-700]="!active"
+    >
+      {{ name }}
+    </p>
+
+    @if (itemCount !== undefined) {
+      <p class="mt-0.5 text-xs text-slate-400">
+        {{ itemCount }} {{ itemCount === 1 ? 'restaurant' : 'restaurants' }}
+      </p>
+    }
+
+  </div>
+
+</button>

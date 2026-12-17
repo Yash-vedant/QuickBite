@@ -1,0 +1,141 @@
+<div class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-4xl">
+
+    <div class="mb-8">
+      <p class="text-xs font-black uppercase tracking-[0.2em] text-quickbite-600">
+        Restaurant
+      </p>
+
+      <h1 class="mt-2 text-3xl font-black text-quickbite-900">
+        Create your restaurant
+      </h1>
+
+      <p class="mt-2 text-sm text-gray-500">
+        Set up your restaurant before adding menu items and receiving orders.
+      </p>
+    </div>
+
+    <div class="rounded-4xl bg-white p-6 shadow-card sm:p-8">
+
+      <div
+        *ngIf="errorMessage"
+        class="mb-6 rounded-2xl border border-red-100 bg-red-50 px-5 py-4 text-sm text-red-700"
+      >
+        {{ errorMessage }}
+      </div>
+
+      <form
+        (ngSubmit)="createRestaurant()"
+        class="grid gap-5 md:grid-cols-2"
+      >
+
+        <div class="md:col-span-2">
+          <label class="text-sm font-bold text-gray-700">
+            Restaurant name
+          </label>
+
+          <input
+            name="name"
+            [(ngModel)]="form.name"
+            required
+            placeholder="Enter restaurant name"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          />
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="text-sm font-bold text-gray-700">
+            Description
+          </label>
+
+          <textarea
+            name="description"
+            [(ngModel)]="form.description"
+            rows="4"
+            placeholder="Tell customers about your restaurant"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          ></textarea>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="text-sm font-bold text-gray-700">
+            Address
+          </label>
+
+          <input
+            name="address"
+            [(ngModel)]="form.address"
+            required
+            placeholder="Restaurant address"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-bold text-gray-700">City</label>
+
+          <input
+            name="city"
+            [(ngModel)]="form.city"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-bold text-gray-700">State</label>
+
+          <input
+            name="state"
+            [(ngModel)]="form.state"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-bold text-gray-700">Pincode</label>
+
+          <input
+            name="pincode"
+            [(ngModel)]="form.pincode"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-bold text-gray-700">Phone</label>
+
+          <input
+            name="phone"
+            [(ngModel)]="form.phone"
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          />
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="text-sm font-bold text-gray-700">
+            Restaurant image URL
+          </label>
+
+          <input
+            name="imageUrl"
+            [(ngModel)]="form.imageUrl"
+            placeholder="https://..."
+            class="mt-2 w-full rounded-2xl border border-gray-200 px-4 py-3 outline-none focus:border-quickbite-500"
+          />
+        </div>
+
+        <div class="pt-3 md:col-span-2">
+          <button
+            type="submit"
+            [disabled]="saving"
+            class="rounded-2xl bg-quickbite-700 px-7 py-3 text-sm font-black text-white disabled:opacity-50"
+          >
+            {{ saving ? 'Creating...' : 'Create restaurant' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

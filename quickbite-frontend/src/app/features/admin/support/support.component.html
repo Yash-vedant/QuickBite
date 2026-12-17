@@ -1,0 +1,16 @@
+<main class="mx-auto max-w-4xl p-6">
+  <h1 class="text-3xl font-black">Support tickets</h1>
+  <p class="my-4" role="status">{{message}}</p>
+  @for (ticket of tickets; track ticket.ticketId) {
+    <article class="mb-4 rounded-2xl bg-white p-6 shadow-sm">
+      <p class="text-sm text-gray-600">{{ticket.category}} · {{ticket.status}}</p>
+      <h2 class="text-xl font-bold">{{ticket.subject}}</h2>
+      <p class="my-4">{{ticket.description}}</p>
+      @if (ticket.orderId) { <p>Order {{ticket.orderId}}</p> }
+      @for (state of states; track state) {
+        <button class="mr-2 mt-2 rounded-xl bg-quickbite-800 p-3 text-xs text-white disabled:opacity-40"
+                [disabled]="ticket.status===state" (click)="update(ticket,state)">{{state}}</button>
+      }
+    </article>
+  }
+</main>

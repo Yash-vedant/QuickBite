@@ -1,0 +1,258 @@
+<div class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-4xl">
+
+    <div class="mb-8">
+      <a
+        *ngIf="order"
+        [routerLink]="['/orders', order.orderId]"
+        class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-quickbite-600 transition hover:text-quickbite-800"
+      >
+        <span>←</span>
+        Back to order
+      </a>
+
+      <h1 class="text-3xl font-black tracking-tight text-quickbite-900">
+        Complete payment
+      </h1>
+
+      <p class="mt-2 text-sm text-gray-500">
+        Demo checkout · No real payments are collected.
+      </p>
+    </div>
+
+    <div
+      *ngIf="loading"
+      class="flex min-h-[400px] items-center justify-center rounded-4xl bg-white shadow-card"
+    >
+      <div class="text-center">
+        <div class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-quickbite-100 border-t-quickbite-700"></div>
+
+        <p class="text-sm font-medium text-gray-500">
+          Loading payment details...
+        </p>
+      </div>
+    </div>
+
+    <div
+      *ngIf="!loading && errorMessage"
+      class="rounded-4xl border border-red-100 bg-red-50 p-8 text-center"
+    >
+      <h2 class="font-black text-red-800">
+        Payment unavailable
+      </h2>
+
+      <p class="mt-2 text-sm text-red-600">
+        {{ errorMessage }}
+      </p>
+    </div>
+
+    <ng-container *ngIf="!loading && order">
+
+      <div
+        *ngIf="isSuccessful"
+        class="mb-6 rounded-4xl border border-quickbite-200 bg-white p-8 text-center shadow-card"
+      >
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-quickbite-100 text-2xl text-quickbite-700">
+          ✓
+        </div>
+
+        <h2 class="mt-5 text-2xl font-black text-quickbite-900">
+          {{ cashDue ? 'Cash on delivery confirmed' : 'Demo payment successful' }}
+        </h2>
+
+        <p class="mt-2 text-sm text-gray-500">
+          {{ cashDue ? 'Pay the rider when your order arrives.' : 'No real money was transferred.' }}
+        </p>
+
+        <p
+          *ngIf="payment?.transactionId"
+          class="mt-4 text-xs font-semibold text-gray-400"
+        >
+          Transaction ID: {{ payment?.transactionId }}
+        </p>
+
+        <button
+          type="button"
+          (click)="goToOrder()"
+          class="mt-6 rounded-2xl bg-quickbite-700 px-6 py-3 text-sm font-bold text-white transition hover:bg-quickbite-800"
+        >
+          View order
+        </button>
+      </div>
+
+      <div
+        *ngIf="!isSuccessful"
+        class="grid gap-6 lg:grid-cols-[1.3fr_0.7fr]"
+      >
+
+        <div class="rounded-4xl bg-white p-6 shadow-card sm:p-8">
+
+          <div class="mb-7">
+            <h2 class="text-xl font-black text-quickbite-900">
+              Payment method
+            </h2>
+
+            <p class="mt-1 text-sm text-gray-500">
+              Select how you want to pay for this order.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+
+            <button
+              *ngFor="let method of paymentMethods"
+              type="button"
+              (click)="selectMethod(method.value)"
+              class="flex w-full items-center gap-4 rounded-3xl border p-5 text-left transition"
+              [ngClass]="
+                selectedMethod === method.value
+                  ? 'border-quickbite-600 bg-quickbite-50 ring-2 ring-quickbite-100'
+                  : 'border-gray-200 bg-white hover:border-quickbite-300 hover:bg-gray-50'
+              "
+            >
+
+              <span
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-black"
+                [ngClass]="
+                  selectedMethod === method.value
+                    ? 'bg-quickbite-700 text-white'
+                    : 'bg-gray-100 text-gray-500'
+                "
+              >
+                {{
+                  method.value === 'CASH_ON_DELIVERY'
+                    ? '₹'
+                    : method.value === 'UPI'
+                      ? 'U'
+                      : method.value === 'CARD'
+                        ? 'C'
+                        : 'W'
+                }}
+              </span>
+
+              <span class="min-w-0 flex-1">
+                <span class="block font-bold text-quickbite-900">
+                  {{ method.label }}
+                </span>
+
+                <span class="mt-1 block text-xs leading-5 text-gray-500">
+                  {{ method.description }}
+                </span>
+              </span>
+
+              <span
+                class="h-5 w-5 shrink-0 rounded-full border-2"
+                [ngClass]="
+                  selectedMethod === method.value
+                    ? 'border-quickbite-700 bg-quickbite-700'
+                    : 'border-gray-300'
+                "
+              ></span>
+
+            </button>
+
+          </div>
+
+          <div
+            *ngIf="errorMessage"
+            class="mt-6 rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {{ errorMessage }}
+          </div>
+
+          <button
+            type="button"
+            (click)="payNow()"
+            [disabled]="processing"
+            class="mt-7 w-full rounded-2xl bg-quickbite-700 px-6 py-4 text-sm font-black text-white shadow-soft transition hover:bg-quickbite-800 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {{ getPaymentButtonLabel() }}
+          </button>
+
+        </div>
+
+        <div class="space-y-6">
+
+          <div class="rounded-4xl bg-white p-6 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+              Order
+            </p>
+
+            <p class="mt-2 font-black text-quickbite-900">
+              #{{ order.orderId.slice(0, 8).toUpperCase() }}
+            </p>
+
+            <div class="mt-5 space-y-3 text-sm">
+
+              <div class="flex justify-between">
+                <span class="text-gray-500">Items</span>
+                <span class="font-semibold">
+                  {{ order.items.length }}
+                </span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-gray-500">Subtotal</span>
+                <span class="font-semibold">
+                  {{ order.subtotal | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-gray-500">Delivery</span>
+                <span class="font-semibold">
+                  {{ order.deliveryFee | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div class="flex justify-between">
+                <span class="text-gray-500">Tax</span>
+                <span class="font-semibold">
+                  {{ order.tax | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div
+                *ngIf="order.discount > 0"
+                class="flex justify-between text-quickbite-700"
+              >
+                <span>Discount</span>
+                <span class="font-semibold">
+                  -{{ order.discount | currency:'INR':'symbol':'1.2-2' }}
+                </span>
+              </div>
+
+              <div class="border-t border-dashed border-gray-200 pt-4">
+                <div class="flex justify-between">
+                  <span class="font-black text-quickbite-900">
+                    Total
+                  </span>
+
+                  <span class="text-lg font-black text-quickbite-900">
+                    {{ order.totalAmount | currency:'INR':'symbol':'1.2-2' }}
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="rounded-4xl bg-quickbite-900 p-6 text-white shadow-card">
+            <p class="text-sm font-black">
+              Secure checkout
+            </p>
+
+            <p class="mt-2 text-xs leading-5 text-white/65">
+              QuickBite uses a secure backend payment flow. No real card or
+              banking credentials are stored by this application.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+</div>

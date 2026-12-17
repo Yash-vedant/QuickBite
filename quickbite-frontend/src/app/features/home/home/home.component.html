@@ -1,0 +1,258 @@
+<main class="min-h-screen overflow-hidden bg-[#f4f1e9] text-quickbite-900">
+
+  <section class="relative min-h-[720px] overflow-hidden bg-quickbite-900">
+
+    <img
+      [src]="heroImage"
+      alt="Fresh food"
+      class="absolute inset-0 h-full w-full object-cover opacity-45"
+    />
+
+    <div
+      class="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,40,33,0.98)_0%,rgba(23,40,33,0.88)_42%,rgba(23,40,33,0.42)_100%)]"
+    ></div>
+
+    <div
+      class="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-accent-400/20 blur-3xl"
+    ></div>
+
+    <div
+      class="absolute -bottom-40 left-1/3 h-[420px] w-[420px] rounded-full bg-quickbite-400/20 blur-3xl"
+    ></div>
+
+    <div class="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+
+      <header class="flex h-24 items-center justify-between">
+
+        <a
+          routerLink="/"
+          class="group flex items-center gap-3"
+        >
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-[1.1rem] bg-accent-400 text-quickbite-900 shadow-xl transition duration-300 group-hover:-rotate-3 group-hover:scale-105"
+          >
+            <span class="text-xl font-black">Q</span>
+          </div>
+
+          <div>
+            <div class="text-xl font-bold tracking-tight text-white">
+              Quick<span class="text-accent-300">Bite</span>
+            </div>
+
+            <div
+              class="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/45"
+            >
+              Eat well. Live well.
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-2 md:flex">
+
+          <a
+            routerLink="/"
+            class="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md"
+          >
+            Home
+          </a>
+
+          <a
+            routerLink="/restaurants"
+            class="rounded-full px-5 py-2.5 text-sm font-medium text-white/65 transition hover:bg-white/10 hover:text-white"
+          >
+            Restaurants
+          </a>
+
+          <a
+            [routerLink]="auth.isLoggedIn() ? (auth.getRole() === 'CUSTOMER' ? '/customer' : auth.dashboard()) : '/login'" 
+            class="rounded-full px-5 py-2.5 text-sm font-medium text-white/65 transition hover:bg-white/10 hover:text-white"
+          >
+            {{auth.isLoggedIn() ? 'My account' : 'Sign in'}}
+          </a>
+
+          <a
+            [routerLink]="auth.isLoggedIn() ? '/restaurants' : '/register'"
+            class="ml-2 rounded-full bg-accent-400 px-6 py-3 text-sm font-bold text-quickbite-900 shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-accent-300"
+          >
+            {{auth.isLoggedIn() ? 'Browse food' : 'Get started'}}
+          </a>
+
+        </nav>
+
+        <a
+          [routerLink]="auth.isLoggedIn() ? (auth.getRole() === 'CUSTOMER' ? '/customer' : auth.dashboard()) : '/login'" 
+          class="rounded-full border border-white/15 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md md:hidden"
+        >
+          {{auth.isLoggedIn() ? 'My account' : 'Sign in'}}
+        </a>
+
+      </header>
+
+      <div
+        class="grid min-h-[620px] items-center gap-12 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20"
+      >
+
+        <div class="max-w-3xl">
+
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-semibold text-white/80 backdrop-blur-md"
+          >
+            <span
+              class="h-2 w-2 rounded-full bg-accent-400"
+            ></span>
+
+            Your table, wherever you are.
+          </div>
+
+          <h1
+            class="mt-7 max-w-3xl text-5xl font-bold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-[5.7rem]"
+          >
+            Food that feels
+            <span class="text-accent-300">worth the wait.</span>
+          </h1>
+
+          <p
+            class="mt-7 max-w-xl text-base leading-7 text-white/65 sm:text-lg"
+          >
+            Discover restaurants, find your next favourite dish and order
+            without the noise. QuickBite keeps the entire experience simple,
+            from the first craving to the final bite.
+          </p>
+
+          <div
+            class="mt-9 flex max-w-2xl flex-col gap-2 rounded-[1.4rem] border border-white/10 bg-white p-2 shadow-2xl sm:flex-row"
+          >
+
+            <div
+              class="flex min-w-0 flex-1 items-center gap-3 px-4 py-3"
+            >
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-quickbite-50 text-quickbite-700"
+              >
+                <svg
+                  class="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                  ></circle>
+
+                  <path d="m20 20-4-4"></path>
+                </svg>
+              </span>
+
+              <input
+                type="text"
+                #search (keyup.enter)="explore.click()" placeholder="Search restaurants, dishes or cuisines"
+                class="min-w-0 flex-1 bg-transparent text-sm font-medium text-quickbite-900 outline-none placeholder:text-slate-400"
+              />
+            </div>
+
+            <a
+              #explore routerLink="/restaurants" [queryParams]="{q:search.value}"
+              class="flex items-center justify-center rounded-xl bg-quickbite-800 px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:bg-quickbite-700"
+            >
+              Explore food
+            </a>
+
+          </div>
+
+          <div
+            class="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/55"
+          >
+            <span class="flex items-center gap-2">
+              <span class="text-accent-300">✦</span>
+              Curated restaurants
+            </span>
+
+            <span class="hidden h-4 w-px bg-white/15 sm:block"></span>
+
+            <span class="flex items-center gap-2">
+              <span class="text-accent-300">✦</span>
+              Live order updates
+            </span>
+
+            <span class="hidden h-4 w-px bg-white/15 sm:block"></span>
+
+            <span class="flex items-center gap-2">
+              <span class="text-accent-300">✦</span>
+              Easy checkout
+            </span>
+          </div>
+
+        </div>
+
+        <div class="relative hidden lg:block">
+
+          <div
+            class="absolute -right-8 top-0 h-80 w-80 rounded-full bg-accent-400/15 blur-3xl"
+          ></div>
+
+          <div
+            class="relative mx-auto max-w-[440px] rotate-2 rounded-[2.4rem] border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md"
+          >
+
+            <div class="overflow-hidden rounded-[1.9rem]">
+              <img
+                [src]="heroFoodImage"
+                alt="QuickBite food"
+                class="aspect-[4/5] w-full object-cover"
+              />
+            </div>
+
+            <div
+              class="absolute -bottom-6 -left-10 w-64 rounded-[1.5rem] border border-white/20 bg-white p-4 shadow-2xl"
+            >
+
+              <div class="flex items-center gap-3">
+
+                <img
+                  [src]="floatingFoodImage"
+                  alt="Popular dish"
+                  class="h-14 w-14 rounded-xl object-cover"
+                />
+
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-400">
+                    Popular today
+                  </p>
+
+                  <p class="truncate text-sm font-bold text-quickbite-900">
+                    Butter Chicken
+                  </p>
+
+                  <p class="mt-1 text-xs font-semibold text-quickbite-600">
+                    Freshly prepared
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <app-category-list></app-category-list>
+
+  <app-featured-restaurants></app-featured-restaurants>
+
+  <app-offers-section></app-offers-section>
+
+  <app-why-quickbite></app-why-quickbite>
+
+  <app-footer></app-footer>
+
+</main>

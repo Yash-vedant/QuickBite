@@ -1,0 +1,37 @@
+<div
+  class="flex w-full items-center justify-center bg-[#f7f5ef]"
+  [class.min-h-screen]="fullScreen"
+  [class.min-h-[320px]]="!fullScreen"
+>
+  <div class="flex flex-col items-center text-center">
+
+    <div class="relative flex h-16 w-16 items-center justify-center">
+
+      <div
+        class="absolute inset-0 animate-spin rounded-full border-2 border-quickbite-100 border-t-quickbite-700"
+      ></div>
+
+      <div
+        class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-quickbite-700 shadow-soft"
+      >
+        <mat-icon class="!text-[20px]">
+          restaurant
+        </mat-icon>
+      </div>
+
+    </div>
+
+    <p
+      class="mt-5 text-sm font-semibold text-quickbite-800"
+    >
+      {{ message }}
+    </p>
+
+    <p
+      class="mt-1 text-xs text-slate-400"
+    >
+      Please wait a moment
+    </p>
+
+  </div>
+</div>

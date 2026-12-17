@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(82, 125, 106, 0.35);
+  outline-offset: 2px;
+}

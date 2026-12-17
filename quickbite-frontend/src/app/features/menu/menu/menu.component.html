@@ -1,0 +1,371 @@
+<section class="min-h-screen bg-[#f4f1e9]">
+
+  <!-- Hero -->
+  @if (restaurant) {
+
+    <div class="relative overflow-hidden bg-quickbite-900">
+
+      <div class="absolute inset-0">
+
+        <img
+          [src]="restaurantImage"
+          [alt]="restaurant.name"
+          class="h-full w-full object-cover opacity-35">
+
+        <div
+          class="absolute inset-0 bg-gradient-to-r
+                 from-quickbite-900 via-quickbite-900/80
+                 to-quickbite-900/30">
+        </div>
+
+      </div>
+
+      <div
+        class="relative mx-auto max-w-7xl px-4 py-10
+               sm:px-6 sm:py-14 lg:px-8">
+
+        <button
+          type="button"
+          (click)="goBack()"
+          class="mb-8 flex items-center gap-2 text-sm
+                 font-semibold text-white/80 transition
+                 hover:text-white">
+
+          <mat-icon class="!h-5 !w-5 !text-[19px]">
+            arrow_back
+          </mat-icon>
+
+          Back to restaurant
+
+        </button>
+
+        <div
+          class="max-w-3xl">
+
+          <span
+            class="inline-flex rounded-full bg-white/15 px-3 py-1.5
+                   text-xs font-semibold uppercase tracking-[0.15em]
+                   text-white backdrop-blur">
+
+            {{ restaurant.status }}
+
+          </span>
+
+          <h1
+            class="mt-4 text-4xl font-bold tracking-tight
+                   text-white sm:text-5xl">
+
+            {{ restaurant.name }}
+
+          </h1>
+
+          @if (restaurant.description) {
+
+            <p
+              class="mt-4 max-w-2xl text-sm leading-7
+                     text-white/75 sm:text-base">
+
+              {{ restaurant.description }}
+
+            </p>
+
+          }
+
+          <div
+            class="mt-6 flex flex-wrap items-center gap-4
+                   text-sm text-white/80">
+
+            <span class="flex items-center gap-2">
+
+              <mat-icon class="!h-5 !w-5 !text-[18px]">
+                location_on
+              </mat-icon>
+
+              {{ restaurant.city || 'Local area' }}
+
+            </span>
+
+            @if (restaurant.phone) {
+
+              <span class="flex items-center gap-2">
+
+                <mat-icon class="!h-5 !w-5 !text-[18px]">
+                  phone
+                </mat-icon>
+
+                {{ restaurant.phone }}
+
+              </span>
+
+            }
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div
+      class="border-b border-quickbite-100 bg-white">
+
+      <div
+        class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
+        <button
+          type="button"
+          (click)="goBack()"
+          class="flex items-center gap-2 text-sm
+                 font-semibold text-quickbite-700">
+
+          <mat-icon class="!h-5 !w-5 !text-[19px]">
+            arrow_back
+          </mat-icon>
+
+          Back to restaurants
+
+        </button>
+
+        <h1
+          class="mt-5 text-3xl font-bold text-quickbite-900">
+
+          Restaurant menu
+
+        </h1>
+
+      </div>
+
+    </div>
+
+  }
+
+
+  <div
+    class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Toolbar -->
+    <div
+      class="mb-8 flex flex-col gap-4 lg:flex-row
+             lg:items-center lg:justify-between">
+
+      <div>
+
+        <p
+          class="text-xs font-semibold uppercase
+                 tracking-[0.18em] text-accent-600">
+
+          Fresh from the kitchen
+
+        </p>
+
+        <h2
+          class="mt-1 text-2xl font-bold text-quickbite-900">
+
+          Explore the menu
+
+        </h2>
+
+      </div>
+
+
+      <div class="flex flex-wrap items-center gap-3">
+
+        <button
+          type="button"
+          (click)="toggleAvailabilityFilter()"
+          class="flex items-center gap-2 rounded-full border
+                 px-4 py-2.5 text-sm font-semibold transition"
+          [class.border-quickbite-800]="showAvailableOnly"
+          [class.bg-quickbite-800]="showAvailableOnly"
+          [class.text-white]="showAvailableOnly"
+          [class.border-quickbite-200]="!showAvailableOnly"
+          [class.bg-white]="!showAvailableOnly"
+          [class.text-quickbite-700]="!showAvailableOnly">
+
+          <mat-icon class="!h-5 !w-5 !text-[18px]">
+            check_circle
+          </mat-icon>
+
+          {{ showAvailableOnly ? 'Available only' : 'All items' }}
+
+        </button>
+
+
+        <button
+          type="button"
+          (click)="openCart()"
+          class="flex items-center gap-2 rounded-full
+                 bg-accent-600 px-5 py-2.5 text-sm font-bold
+                 text-white transition hover:bg-accent-700">
+
+          <mat-icon class="!h-5 !w-5 !text-[18px]">
+            shopping_bag
+          </mat-icon>
+
+          Cart
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- Loading -->
+    @if (loading) {
+
+      <div
+        class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+        @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+
+          <div
+            class="overflow-hidden rounded-3xl bg-white
+                   shadow-soft">
+
+            <div
+              class="h-52 animate-pulse bg-quickbite-100">
+            </div>
+
+            <div class="space-y-3 p-5">
+
+              <div
+                class="h-5 w-3/4 animate-pulse rounded
+                       bg-quickbite-100">
+              </div>
+
+              <div
+                class="h-4 w-full animate-pulse rounded
+                       bg-quickbite-100">
+              </div>
+
+              <div
+                class="h-10 w-full animate-pulse rounded-xl
+                       bg-quickbite-100">
+              </div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+
+    <!-- Error -->
+    @if (!loading && error) {
+
+      <div
+        class="rounded-[2rem] border border-red-100
+               bg-white p-12 text-center shadow-soft">
+
+        <div
+          class="mx-auto flex h-16 w-16 items-center justify-center
+                 rounded-full bg-red-50 text-red-500">
+
+          <mat-icon>
+            cloud_off
+          </mat-icon>
+
+        </div>
+
+        <h2
+          class="mt-5 text-xl font-bold text-quickbite-900">
+
+          Menu couldn't be loaded
+
+        </h2>
+
+        <p
+          class="mx-auto mt-2 max-w-md text-sm leading-6
+                 text-quickbite-600">
+
+          We couldn't retrieve the menu right now.
+          Please try again.
+
+        </p>
+
+        <button
+          type="button"
+          (click)="reloadMenu()"
+          class="mt-6 rounded-full bg-quickbite-800
+                 px-6 py-3 text-sm font-bold text-white
+                 transition hover:bg-quickbite-700">
+
+          Try again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- Empty -->
+    @if (!loading && !error && filteredMenuItems.length === 0) {
+
+      <div
+        class="rounded-[2rem] border border-quickbite-100
+               bg-white p-12 text-center shadow-soft">
+
+        <div
+          class="mx-auto flex h-16 w-16 items-center justify-center
+                 rounded-full bg-accent-50 text-accent-600">
+
+          <mat-icon>
+            restaurant_menu
+          </mat-icon>
+
+        </div>
+
+        <h2
+          class="mt-5 text-xl font-bold text-quickbite-900">
+
+          No menu items available
+
+        </h2>
+
+        <p
+          class="mt-2 text-sm text-quickbite-600">
+
+          This restaurant hasn't added available dishes yet.
+
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- Menu -->
+    @if (!loading && !error && filteredMenuItems.length > 0) {
+
+      <div
+        class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3
+               xl:grid-cols-4">
+
+        @for (
+          item of filteredMenuItems;
+          track item.menuItemId
+        ) {
+
+          <app-food-card
+            [item]="item"
+            (addToCart)="addToCart($event)">
+          </app-food-card>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

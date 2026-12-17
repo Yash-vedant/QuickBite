@@ -1,0 +1,469 @@
+<section class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+
+  <div class="mx-auto max-w-6xl">
+
+    <!-- Header -->
+    <div
+      class="mb-8 flex flex-col gap-4 sm:flex-row
+             sm:items-end sm:justify-between">
+
+      <div>
+
+        <p
+          class="text-xs font-semibold uppercase
+                 tracking-[0.2em] text-accent-600">
+
+          Your order
+
+        </p>
+
+        <h1
+          class="mt-2 text-3xl font-bold tracking-tight
+                 text-quickbite-900 sm:text-4xl">
+
+          Your cart
+
+        </h1>
+
+        @if (cart && cart.items.length > 0) {
+
+          <p class="mt-2 text-sm text-quickbite-600">
+
+            {{ cart.items.length }}
+            {{ cart.items.length === 1 ? 'item' : 'items' }}
+            ready for checkout.
+
+          </p>
+
+        }
+
+      </div>
+
+
+      @if (cart && cart.items.length > 0) {
+
+        <button
+          type="button"
+          [disabled]="clearingCart"
+          (click)="clearCart()"
+          class="flex items-center gap-2 self-start rounded-full
+                 border border-red-100 bg-white px-4 py-2.5
+                 text-sm font-semibold text-red-600 transition
+                 hover:bg-red-50 disabled:cursor-not-allowed
+                 disabled:opacity-50 sm:self-auto">
+
+          <mat-icon class="!h-5 !w-5 !text-[18px]">
+            delete_sweep
+          </mat-icon>
+
+          Clear cart
+
+        </button>
+
+      }
+
+    </div>
+
+
+    <!-- Loading -->
+    @if (loading) {
+
+      <div class="grid gap-6 lg:grid-cols-[1fr_340px]">
+
+        <div class="space-y-4">
+
+          @for (item of [1, 2, 3]; track item) {
+
+            <div
+              class="h-32 animate-pulse rounded-3xl
+                     bg-white shadow-soft">
+            </div>
+
+          }
+
+        </div>
+
+        <div
+          class="h-72 animate-pulse rounded-3xl
+                 bg-white shadow-soft">
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- Error -->
+    @if (!loading && error) {
+
+      <div
+        class="rounded-[2rem] border border-red-100
+               bg-white p-12 text-center shadow-soft">
+
+        <div
+          class="mx-auto flex h-16 w-16 items-center justify-center
+                 rounded-full bg-red-50 text-red-500">
+
+          <mat-icon>
+            cloud_off
+          </mat-icon>
+
+        </div>
+
+        <h2
+          class="mt-5 text-xl font-bold text-quickbite-900">
+
+          Unable to load your cart
+
+        </h2>
+
+        <p
+          class="mx-auto mt-2 max-w-md text-sm leading-6
+                 text-quickbite-600">
+
+          Something went wrong while retrieving your cart.
+
+        </p>
+
+        <button
+          type="button"
+          (click)="loadCart()"
+          class="mt-6 rounded-full bg-quickbite-800
+                 px-6 py-3 text-sm font-bold text-white
+                 transition hover:bg-quickbite-700">
+
+          Try again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- Empty -->
+    @if (
+      !loading &&
+      !error &&
+      (!cart || cart.items.length === 0)
+    ) {
+
+      <div
+        class="rounded-[2rem] border border-quickbite-100
+               bg-white p-12 text-center shadow-soft">
+
+        <div
+          class="mx-auto flex h-20 w-20 items-center justify-center
+                 rounded-full bg-accent-50 text-accent-600">
+
+          <mat-icon class="!h-10 !w-10 !text-[38px]">
+            shopping_bag
+          </mat-icon>
+
+        </div>
+
+        <h2
+          class="mt-6 text-2xl font-bold text-quickbite-900">
+
+          Your cart is empty
+
+        </h2>
+
+        <p
+          class="mx-auto mt-2 max-w-md text-sm leading-6
+                 text-quickbite-600">
+
+          Discover something delicious and add it to your cart.
+
+        </p>
+
+        <button
+          type="button"
+          (click)="continueShopping()"
+          class="mt-7 rounded-full bg-quickbite-800
+                 px-7 py-3.5 text-sm font-bold text-white
+                 transition hover:bg-quickbite-700">
+
+          Explore restaurants
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- Cart -->
+    @if (
+      !loading &&
+      !error &&
+      cart &&
+      cart.items.length > 0
+    ) {
+
+      <div
+        class="grid gap-6 lg:grid-cols-[1fr_340px]">
+
+        <!-- Items -->
+        <div class="space-y-4">
+
+          @for (
+            item of cart.items;
+            track item.cartItemId
+          ) {
+
+            <article
+              class="rounded-3xl border border-quickbite-100
+                     bg-white p-5 shadow-soft">
+
+              <div
+                class="flex flex-col gap-5 sm:flex-row
+                       sm:items-center sm:justify-between">
+
+                <div class="min-w-0">
+
+                  <div
+                    class="flex items-start gap-3">
+
+                    <div
+                      class="flex h-11 w-11 shrink-0 items-center
+                             justify-center rounded-2xl
+                             bg-quickbite-50 text-quickbite-600">
+
+                      <mat-icon>
+                        restaurant
+                      </mat-icon>
+
+                    </div>
+
+                    <div class="min-w-0">
+
+                      <h2
+                        class="truncate text-lg font-bold
+                               text-quickbite-900">
+
+                        {{ item.menuItemName }}
+
+                      </h2>
+
+                      <p
+                        class="mt-1 text-sm text-quickbite-600">
+
+                        {{ item.price | currency:'INR':'symbol':'1.0-0' }}
+                        each
+
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Quantity -->
+                <div
+                  class="flex items-center justify-between gap-5
+                         sm:justify-end">
+
+                  <div
+                    class="flex items-center overflow-hidden
+                           rounded-full border border-quickbite-200
+                           bg-[#f8f6f0]">
+
+                    <button
+                      type="button"
+                      [disabled]="updatingItemId === item.cartItemId"
+                      (click)="decreaseQuantity(item)"
+                      class="flex h-10 w-10 items-center justify-center
+                             text-quickbite-700 transition
+                             hover:bg-quickbite-100
+                             disabled:opacity-40">
+
+                      <mat-icon class="!text-[19px]">
+                        remove
+                      </mat-icon>
+
+                    </button>
+
+                    <span
+                      class="min-w-8 text-center text-sm
+                             font-bold text-quickbite-900">
+
+                      {{ item.quantity }}
+
+                    </span>
+
+                    <button
+                      type="button"
+                      [disabled]="updatingItemId === item.cartItemId"
+                      (click)="increaseQuantity(item)"
+                      class="flex h-10 w-10 items-center justify-center
+                             text-quickbite-700 transition
+                             hover:bg-quickbite-100
+                             disabled:opacity-40">
+
+                      <mat-icon class="!text-[19px]">
+                        add
+                      </mat-icon>
+
+                    </button>
+
+                  </div>
+
+
+                  <div class="text-right">
+
+                    <p
+                      class="text-lg font-bold text-quickbite-900">
+
+                      {{ item.subtotal |
+                         currency:'INR':'symbol':'1.0-0' }}
+
+                    </p>
+
+                    <button
+                      type="button"
+                      [disabled]="updatingItemId === item.cartItemId"
+                      (click)="removeItem(item)"
+                      class="mt-1 text-xs font-semibold
+                             text-red-500 transition hover:text-red-700">
+
+                      Remove
+
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+
+
+        <!-- Summary -->
+        <aside
+          class="h-fit rounded-[2rem] border border-quickbite-100
+                 bg-white p-6 shadow-soft lg:sticky lg:top-6">
+
+          <p
+            class="text-xs font-semibold uppercase
+                   tracking-[0.18em] text-accent-600">
+
+            Order summary
+
+          </p>
+
+          <h2
+            class="mt-2 text-2xl font-bold text-quickbite-900">
+
+            Almost there
+
+          </h2>
+
+          <div class="mt-6 space-y-4">
+
+            <div
+              class="flex items-center justify-between text-sm">
+
+              <span class="text-quickbite-600">
+                Items
+              </span>
+
+              <span class="font-semibold text-quickbite-900">
+                {{ cart.items.length }}
+              </span>
+
+            </div>
+
+            <div
+              class="flex items-center justify-between text-sm">
+
+              <span class="text-quickbite-600">
+                Subtotal
+              </span>
+
+              <span class="font-semibold text-quickbite-900">
+                {{ cart.totalAmount |
+                   currency:'INR':'symbol':'1.0-0' }}
+              </span>
+
+            </div>
+
+            <div
+              class="border-t border-quickbite-100 pt-4">
+
+              <div
+                class="flex items-end justify-between">
+
+                <div>
+
+                  <p class="text-sm text-quickbite-600">
+                    Cart total
+                  </p>
+
+                  <p
+                    class="mt-1 text-2xl font-bold
+                           text-quickbite-900">
+
+                    {{ cart.totalAmount |
+                       currency:'INR':'symbol':'1.0-0' }}
+
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            (click)="proceedToCheckout()"
+            class="mt-7 flex w-full items-center justify-center
+                   gap-2 rounded-2xl bg-quickbite-800 px-5 py-4
+                   text-sm font-bold text-white transition
+                   hover:bg-quickbite-700">
+
+            Proceed to checkout
+
+            <mat-icon class="!h-5 !w-5 !text-[19px]">
+              arrow_forward
+            </mat-icon>
+
+          </button>
+
+
+          <button
+            type="button"
+            (click)="continueShopping()"
+            class="mt-3 flex w-full items-center justify-center
+                   gap-2 rounded-2xl border border-quickbite-200
+                   bg-white px-5 py-3.5 text-sm font-semibold
+                   text-quickbite-700 transition hover:bg-quickbite-50">
+
+            <mat-icon class="!h-5 !w-5 !text-[18px]">
+              arrow_back
+            </mat-icon>
+
+            Continue shopping
+
+          </button>
+
+        </aside>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

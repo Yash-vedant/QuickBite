@@ -1,0 +1,658 @@
+<section class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Back -->
+    <button
+      type="button"
+      (click)="goBack()"
+      class="mb-6 flex items-center gap-2 text-sm font-semibold
+             text-quickbite-700 transition hover:text-quickbite-900">
+
+      <mat-icon class="!h-5 !w-5 !text-[19px]">
+        arrow_back
+      </mat-icon>
+
+      Restaurants
+
+    </button>
+
+
+    <!-- Loading -->
+    @if (loading) {
+
+      <div class="space-y-6">
+
+        <div
+          class="h-40 animate-pulse rounded-[2rem] bg-quickbite-100">
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          @for (item of [1, 2, 3, 4]; track item) {
+
+            <div
+              class="h-32 animate-pulse rounded-3xl bg-white shadow-soft">
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <!-- Error -->
+    @if (!loading && error) {
+
+      <div
+        class="rounded-[2rem] border border-red-100 bg-white p-12
+               text-center shadow-soft">
+
+        <div
+          class="mx-auto mb-5 flex h-16 w-16 items-center justify-center
+                 rounded-full bg-red-50 text-red-500">
+
+          <mat-icon>
+            error_outline
+          </mat-icon>
+
+        </div>
+
+        <h1 class="text-2xl font-bold text-quickbite-900">
+          Dashboard unavailable
+        </h1>
+
+        <p class="mx-auto mt-2 max-w-md text-sm text-quickbite-600">
+          We couldn't load the restaurant information.
+        </p>
+
+        <button
+          type="button"
+          (click)="goBack()"
+          class="mt-6 rounded-full bg-quickbite-800 px-6 py-3
+                 text-sm font-semibold text-white">
+
+          Back to restaurants
+
+        </button>
+
+      </div>
+
+    }
+
+
+    @if (!loading && !error && restaurant) {
+
+      <!-- Header -->
+      <div
+        class="overflow-hidden rounded-[2rem] bg-quickbite-900
+               shadow-card">
+
+        <div
+          class="relative overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
+
+          <div
+            class="absolute -right-20 -top-24 h-64 w-64 rounded-full
+                   bg-accent-500/20 blur-3xl">
+          </div>
+
+          <div
+            class="absolute -bottom-32 left-1/3 h-64 w-64 rounded-full
+                   bg-quickbite-500/20 blur-3xl">
+          </div>
+
+          <div class="relative">
+
+            <div
+              class="flex flex-col gap-6 lg:flex-row
+                     lg:items-end lg:justify-between">
+
+              <div>
+
+                <p
+                  class="text-xs font-semibold uppercase
+                         tracking-[0.2em] text-accent-300">
+
+                  Restaurant dashboard
+
+                </p>
+
+                <h1
+                  class="mt-2 text-3xl font-bold text-white sm:text-4xl">
+
+                  {{ restaurant.name }}
+
+                </h1>
+
+                <p
+                  class="mt-3 max-w-2xl text-sm leading-6
+                         text-quickbite-200">
+
+                  Manage orders, monitor your menu and keep your
+                  restaurant operations moving.
+
+                </p>
+
+              </div>
+
+              <button
+                type="button"
+                (click)="openMenu()"
+                class="flex items-center justify-center gap-2
+                       rounded-2xl bg-white px-5 py-3
+                       text-sm font-bold text-quickbite-900
+                       transition hover:bg-accent-50">
+
+                <mat-icon class="!h-5 !w-5 !text-[19px]">
+                  restaurant_menu
+                </mat-icon>
+
+                View menu
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Stats -->
+      <div
+        class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Active orders -->
+        <div
+          class="rounded-3xl border border-quickbite-100 bg-white p-6
+                 shadow-soft">
+
+          <div class="flex items-start justify-between">
+
+            <div
+              class="flex h-11 w-11 items-center justify-center
+                     rounded-2xl bg-accent-50 text-accent-600">
+
+              <mat-icon>
+                receipt_long
+              </mat-icon>
+
+            </div>
+
+            <span
+              class="rounded-full bg-accent-50 px-3 py-1
+                     text-xs font-semibold text-accent-700">
+
+              Active
+
+            </span>
+
+          </div>
+
+          <p class="mt-5 text-3xl font-bold text-quickbite-900">
+            {{ activeOrders.length }}
+          </p>
+
+          <p class="mt-1 text-sm text-quickbite-600">
+            Active orders
+          </p>
+
+        </div>
+
+
+        <!-- Menu -->
+        <div
+          class="rounded-3xl border border-quickbite-100 bg-white p-6
+                 shadow-soft">
+
+          <div class="flex items-start justify-between">
+
+            <div
+              class="flex h-11 w-11 items-center justify-center
+                     rounded-2xl bg-quickbite-50 text-quickbite-600">
+
+              <mat-icon>
+                restaurant_menu
+              </mat-icon>
+
+            </div>
+
+            <span
+              class="rounded-full bg-quickbite-50 px-3 py-1
+                     text-xs font-semibold text-quickbite-700">
+
+              {{ availableMenuItems }} available
+
+            </span>
+
+          </div>
+
+          <p class="mt-5 text-3xl font-bold text-quickbite-900">
+            {{ menuItems.length }}
+          </p>
+
+          <p class="mt-1 text-sm text-quickbite-600">
+            Total menu items
+          </p>
+
+        </div>
+
+
+        <!-- Completed -->
+        <div
+          class="rounded-3xl border border-quickbite-100 bg-white p-6
+                 shadow-soft">
+
+          <div class="flex items-start justify-between">
+
+            <div
+              class="flex h-11 w-11 items-center justify-center
+                     rounded-2xl bg-quickbite-50 text-quickbite-600">
+
+              <mat-icon>
+                task_alt
+              </mat-icon>
+
+            </div>
+
+          </div>
+
+          <p class="mt-5 text-3xl font-bold text-quickbite-900">
+            {{ completedOrders.length }}
+          </p>
+
+          <p class="mt-1 text-sm text-quickbite-600">
+            Delivered orders
+          </p>
+
+        </div>
+
+
+        <!-- Revenue -->
+        <div
+          class="rounded-3xl border border-quickbite-100 bg-white p-6
+                 shadow-soft">
+
+          <div class="flex items-start justify-between">
+
+            <div
+              class="flex h-11 w-11 items-center justify-center
+                     rounded-2xl bg-accent-50 text-accent-600">
+
+              <mat-icon>
+                payments
+              </mat-icon>
+
+            </div>
+
+          </div>
+
+          <p class="mt-5 text-2xl font-bold text-quickbite-900">
+            {{ formatCurrency(totalRevenue) }}
+          </p>
+
+          <p class="mt-1 text-sm text-quickbite-600">
+            Delivered order revenue
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- Main dashboard -->
+      <div
+        class="mt-6 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+
+        <!-- Orders -->
+        <section
+          class="rounded-[2rem] border border-quickbite-100
+                 bg-white p-6 shadow-soft sm:p-8">
+
+          <div
+            class="flex items-center justify-between gap-4">
+
+            <div>
+              <p
+                class="text-xs font-semibold uppercase
+                       tracking-[0.15em] text-accent-600">
+
+                Operations
+
+              </p>
+
+              <h2
+                class="mt-1 text-2xl font-bold text-quickbite-900">
+
+                Recent orders
+
+              </h2>
+
+            </div>
+
+            <span
+              class="rounded-full bg-quickbite-50 px-3 py-1.5
+                     text-xs font-semibold text-quickbite-700">
+
+              {{ orders.length }} total
+
+            </span>
+
+          </div>
+
+
+          @if (orders.length === 0) {
+
+            <div
+              class="mt-8 rounded-2xl bg-[#f8f6f0] p-8 text-center">
+
+              <mat-icon
+                class="!h-10 !w-10 !text-[38px] text-quickbite-400">
+
+                receipt_long
+
+              </mat-icon>
+
+              <p class="mt-3 font-semibold text-quickbite-900">
+                No orders yet
+              </p>
+
+              <p class="mt-1 text-sm text-quickbite-600">
+                New customer orders will appear here.
+              </p>
+
+            </div>
+
+          } @else {
+
+            <div class="mt-6 space-y-3">
+
+              @for (
+                order of orders;
+                track order.orderId
+              ) {
+
+                <div
+                  class="rounded-2xl border border-quickbite-100
+                         bg-[#fcfbf8] p-4">
+
+                  <div
+                    class="flex flex-col gap-4 sm:flex-row
+                           sm:items-center sm:justify-between">
+
+                    <div class="min-w-0">
+
+                      <div
+                        class="flex flex-wrap items-center gap-2">
+
+                        <span
+                          class="font-semibold text-quickbite-900">
+
+                          #{{ order.orderId | slice:0:8 }}
+
+                        </span>
+
+                        <span
+                          class="rounded-full bg-quickbite-100 px-2.5 py-1
+                                 text-[11px] font-semibold
+                                 text-quickbite-700">
+
+                          {{ order.status }}
+
+                        </span>
+
+                      </div>
+
+                      <p
+                        class="mt-1 text-sm text-quickbite-600">
+
+                        {{ order.items.length }} item(s)
+                        · {{ formatCurrency(order.totalAmount) }}
+
+                      </p>
+
+                    </div>
+
+
+                    @if (order.status === 'PLACED') {
+
+                      <button
+                        type="button"
+                        (click)="updateOrderStatus(
+                          order.orderId,
+                          'CONFIRMED'
+                        )"
+                        class="rounded-xl bg-quickbite-800 px-4 py-2.5
+                               text-xs font-bold text-white
+                               transition hover:bg-quickbite-700">
+
+                        Confirm order
+
+                      </button>
+
+                    }
+
+
+                    @if (order.status === 'CONFIRMED') {
+
+                      <button
+                        type="button"
+                        (click)="updateOrderStatus(
+                          order.orderId,
+                          'PREPARING'
+                        )"
+                        class="rounded-xl bg-quickbite-800 px-4 py-2.5
+                               text-xs font-bold text-white
+                               transition hover:bg-quickbite-700">
+
+                        Start preparing
+
+                      </button>
+
+                    }
+
+
+                    @if (order.status === 'PREPARING') {
+
+                      <button
+                        type="button"
+                        (click)="openOrders()"
+                        class="rounded-xl bg-accent-600 px-4 py-2.5
+                               text-xs font-bold text-white
+                               transition hover:bg-accent-700">
+
+                        Assign rider
+
+                      </button>
+
+                    }
+
+                  </div>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+        </section>
+
+
+        <!-- Menu overview -->
+        <section
+          class="rounded-[2rem] border border-quickbite-100
+                 bg-white p-6 shadow-soft sm:p-8">
+
+          <div
+            class="flex items-center justify-between gap-4">
+
+            <div>
+              <p
+                class="text-xs font-semibold uppercase
+                       tracking-[0.15em] text-accent-600">
+
+                Menu
+
+              </p>
+
+              <h2
+                class="mt-1 text-2xl font-bold text-quickbite-900">
+
+                Menu overview
+
+              </h2>
+
+            </div>
+
+            <button
+              type="button"
+              (click)="openMenu()"
+              class="flex h-10 w-10 items-center justify-center
+                     rounded-full bg-quickbite-50 text-quickbite-700
+                     transition hover:bg-quickbite-100">
+
+              <mat-icon>
+                arrow_forward
+              </mat-icon>
+
+            </button>
+
+          </div>
+
+
+          <div class="mt-6 space-y-3">
+
+            @if (menuItems.length === 0) {
+
+              <div
+                class="rounded-2xl bg-[#f8f6f0] p-6 text-center">
+
+                <mat-icon
+                  class="text-quickbite-400">
+
+                  restaurant_menu
+
+                </mat-icon>
+
+                <p
+                  class="mt-2 text-sm font-semibold text-quickbite-900">
+
+                  No menu items
+
+                </p>
+
+              </div>
+
+            } @else {
+
+              @for (
+                item of menuItems | slice:0:5;
+                track item.menuItemId
+              ) {
+
+                <div
+                  class="flex items-center gap-3 rounded-2xl
+                         border border-quickbite-100 p-3">
+
+                  <div
+                    class="h-12 w-12 shrink-0 overflow-hidden
+                           rounded-xl bg-quickbite-100">
+
+                    @if (item.imageUrl) {
+
+                      <img
+                        [src]="item.imageUrl"
+                        [alt]="item.name"
+                        class="h-full w-full object-cover">
+
+                    } @else {
+
+                      <div
+                        class="flex h-full w-full items-center
+                               justify-center text-quickbite-500">
+
+                        <mat-icon>
+                          restaurant
+                        </mat-icon>
+
+                      </div>
+
+                    }
+
+                  </div>
+
+
+                  <div class="min-w-0 flex-1">
+
+                    <p
+                      class="truncate text-sm font-semibold
+                             text-quickbite-900">
+
+                      {{ item.name }}
+
+                    </p>
+
+                    <p
+                      class="mt-0.5 text-xs text-quickbite-600">
+
+                      {{ formatCurrency(item.price) }}
+
+                    </p>
+
+                  </div>
+
+
+                  <button
+                    type="button"
+                    (click)="toggleMenuAvailability(item)"
+                    class="shrink-0 rounded-full px-3 py-1.5
+                           text-[11px] font-semibold transition"
+                    [class.bg-quickbite-100]="item.available"
+                    [class.text-quickbite-700]="item.available"
+                    [class.bg-red-50]="!item.available"
+                    [class.text-red-600]="!item.available">
+
+                    {{ item.available ? 'Available' : 'Unavailable' }}
+
+                  </button>
+
+                </div>
+
+              }
+
+            }
+
+          </div>
+
+
+          @if (menuItems.length > 5) {
+
+            <button
+              type="button"
+              (click)="openMenu()"
+              class="mt-5 w-full rounded-2xl border border-quickbite-200
+                     px-4 py-3 text-sm font-semibold text-quickbite-700
+                     transition hover:bg-quickbite-50">
+
+              View all {{ menuItems.length }} menu items
+
+            </button>
+
+          }
+
+        </section>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

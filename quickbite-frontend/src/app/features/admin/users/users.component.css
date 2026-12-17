@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+input,
+select,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(82, 125, 106, 0.22);
+  outline-offset: 2px;
+}

@@ -1,0 +1,233 @@
+<footer class="border-t border-black/[0.06] bg-quickbite-900 text-white">
+
+  <!-- Main footer -->
+  <div class="qb-section py-16 sm:py-20">
+
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+
+      <!-- Brand -->
+      <div class="max-w-sm">
+
+        <a
+          routerLink="/"
+          class="inline-flex items-center gap-3"
+        >
+
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-[1rem] bg-accent-400 text-quickbite-900"
+          >
+            <span class="text-lg font-black">Q</span>
+          </div>
+
+          <div>
+            <div class="text-xl font-bold tracking-tight">
+              Quick<span class="text-accent-300">Bite</span>
+            </div>
+
+            <div
+              class="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.28em] text-white/40"
+            >
+              Eat well. Live well.
+            </div>
+          </div>
+
+        </a>
+
+
+        <p class="mt-6 text-sm leading-7 text-white/55">
+          A simpler way to discover great food, support local restaurants
+          and enjoy every part of your ordering experience.
+        </p>
+
+
+        <!-- Social buttons -->
+        <div class="mt-7 flex items-center gap-3">
+
+          <a
+            href="#"
+            aria-label="Instagram"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/65 transition hover:border-accent-400/40 hover:bg-accent-400 hover:text-quickbite-900"
+          >
+            <span class="text-sm font-bold">ig</span>
+          </a>
+
+          <a
+            href="#"
+            aria-label="Facebook"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/65 transition hover:border-accent-400/40 hover:bg-accent-400 hover:text-quickbite-900"
+          >
+            <span class="text-sm font-bold">f</span>
+          </a>
+
+          <a
+            href="#"
+            aria-label="LinkedIn"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/65 transition hover:border-accent-400/40 hover:bg-accent-400 hover:text-quickbite-900"
+          >
+            <span class="text-sm font-bold">in</span>
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- Discover -->
+      <div>
+
+        <h3
+          class="text-xs font-bold uppercase tracking-[0.2em] text-accent-300"
+        >
+          Discover
+        </h3>
+
+        <nav class="mt-5 flex flex-col gap-3.5">
+
+          <a
+            routerLink="/"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Home
+          </a>
+
+          <a
+            routerLink="/restaurants"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Restaurants
+          </a>
+
+          <a
+            routerLink="/restaurants"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Popular dishes
+          </a>
+
+          <a
+            routerLink="/restaurants"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Offers
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <!-- QuickBite -->
+      <div>
+
+        <h3
+          class="text-xs font-bold uppercase tracking-[0.2em] text-accent-300"
+        >
+          QuickBite
+        </h3>
+
+        <nav class="mt-5 flex flex-col gap-3.5">
+
+          <a
+            routerLink="/login"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Sign in
+          </a>
+
+          <a
+            routerLink="/register"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Create account
+          </a>
+
+          <a
+            href="#"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Help & support
+          </a>
+
+          <a
+            href="#"
+            class="text-sm text-white/55 transition hover:text-white"
+          >
+            Privacy
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <!-- For restaurants -->
+      <div>
+
+        <h3
+          class="text-xs font-bold uppercase tracking-[0.2em] text-accent-300"
+        >
+          For restaurants
+        </h3>
+
+        <p class="mt-5 text-sm leading-6 text-white/55">
+          Grow your restaurant, manage orders and reach more customers
+          through QuickBite.
+        </p>
+
+        <a
+          routerLink="/register"
+          class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-accent-400/40 hover:bg-accent-400 hover:text-quickbite-900"
+        >
+          Partner with us
+
+          <span aria-hidden="true">→</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/[0.07]">
+
+    <div
+      class="qb-section flex flex-col gap-4 py-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between"
+    >
+
+      <p>
+        © {{ currentYear }} QuickBite. All rights reserved.  © Yash
+      </p>
+
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+
+        <a
+          href="#"
+          class="transition hover:text-white"
+        >
+          Terms
+        </a>
+
+        <a
+          href="#"
+          class="transition hover:text-white"
+        >
+          Privacy
+        </a>
+
+        <a
+          href="#"
+          class="transition hover:text-white"
+        >
+          Cookies
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>

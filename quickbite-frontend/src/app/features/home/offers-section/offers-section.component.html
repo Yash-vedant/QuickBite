@@ -1,0 +1,98 @@
+@if (offers.length) {
+<section class="bg-[#f4f1e9] px-5 py-16 sm:px-8 lg:px-10">
+
+  <div class="mx-auto max-w-7xl">
+
+    <div class="mb-8">
+
+      <p
+        class="text-xs font-bold uppercase tracking-[0.2em] text-accent-600"
+      >
+        QuickBite offers
+      </p>
+
+      <h2
+        class="mt-2 text-3xl font-black tracking-tight text-quickbite-900 sm:text-4xl"
+      >
+        More reasons to order
+      </h2>
+
+    </div>
+
+    <div
+      class="grid gap-6 "
+    >
+
+      @for (offer of offers; track offer.code) {
+
+        <article
+          class="group relative min-h-[280px] overflow-hidden rounded-[2rem] bg-quickbite-900"
+        >
+
+          <img
+            src="/assets/images/offers/offer-food-01.jpg.jpg"
+            [alt]="offer.code"
+            class="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-500 group-hover:scale-105"
+          />
+
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-quickbite-950 via-quickbite-900/75 to-transparent"
+          ></div>
+
+          <div
+            class="relative flex min-h-[280px] flex-col justify-between p-7 sm:p-9"
+          >
+
+            <div class="max-w-lg">
+
+              <span
+                class="text-xs font-bold tracking-[0.18em] text-accent-300"
+              >
+                {{ 'CHECKOUT OFFER' }}
+              </span>
+
+              <h3
+                class="mt-3 text-2xl font-black text-white sm:text-3xl"
+              >
+                Save {{offer.percentageDiscount ? offer.discountValue + '%' : '₹' + offer.discountValue}} on orders from ₹{{offer.minimumOrderAmount}}
+              </h3>
+
+              <p
+                class="mt-3 max-w-md text-sm leading-6 text-white/75"
+              >
+                {{ offer.description }}
+              </p>
+
+            </div>
+
+            <div
+              class="mt-8 flex flex-wrap items-center gap-3"
+            >
+
+              <span
+                class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur"
+              >
+                Code: {{ offer.code }}
+              </span>
+
+              <a
+                routerLink="/restaurants"
+                class="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-quickbite-900 transition hover:bg-accent-50"
+              >
+                Order now
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+}

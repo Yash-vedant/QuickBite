@@ -1,0 +1,30 @@
+<div
+  class="inline-flex items-center gap-0.5"
+  [attr.aria-label]="value + ' out of ' + max + ' stars'"
+  role="group"
+>
+  @for (star of stars; track star) {
+
+    <button
+      type="button"
+      [disabled]="readonly"
+      [attr.aria-label]="'Rate ' + star + ' out of ' + max"
+      [class.cursor-pointer]="!readonly"
+      [class.cursor-default]="readonly"
+      [class.hover:scale-110]="!readonly"
+      class="flex items-center justify-center transition-transform disabled:cursor-default"
+      (click)="setRating(star)"
+    >
+
+      <mat-icon
+        [class]="iconSizeClass"
+        [class.!text-accent-500]="isFilled(star)"
+        [class.!text-slate-300]="!isFilled(star)"
+      >
+        {{ isFilled(star) ? 'star' : 'star_border' }}
+      </mat-icon>
+
+    </button>
+
+  }
+</div>

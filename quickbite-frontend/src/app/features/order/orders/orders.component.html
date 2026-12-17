@@ -1,0 +1,390 @@
+<section class="min-h-screen bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+
+  <div class="mx-auto max-w-6xl">
+
+    <!-- Header -->
+    <div class="mb-8">
+
+      <p
+        class="text-xs font-semibold uppercase
+               tracking-[0.2em] text-accent-600">
+
+        Your activity
+
+      </p>
+
+      <h1
+        class="mt-2 text-3xl font-bold tracking-tight
+               text-quickbite-900 sm:text-4xl">
+
+        Your orders
+
+      </h1>
+
+      <p
+        class="mt-2 max-w-2xl text-sm leading-6
+               text-quickbite-600">
+
+        Keep track of your current and previous QuickBite orders.
+
+      </p>
+
+    </div>
+
+
+    <!-- Filters -->
+    @if (!loading && !error && orders.length > 0) {
+
+      <div
+        class="mb-6 flex gap-2 overflow-x-auto pb-2">
+
+        @for (
+          filter of filters;
+          track filter.value
+        ) {
+
+          <button
+            type="button"
+            (click)="selectFilter(filter.value)"
+            class="shrink-0 rounded-full px-4 py-2.5
+                   text-sm font-semibold transition"
+            [class.bg-quickbite-800]="selectedStatus === filter.value"
+            [class.text-white]="selectedStatus === filter.value"
+            [class.bg-white]="selectedStatus !== filter.value"
+            [class.text-quickbite-700]="selectedStatus !== filter.value"
+            [class.border]="selectedStatus !== filter.value"
+            [class.border-quickbite-200]="selectedStatus !== filter.value">
+
+            {{ filter.label }}
+
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+
+    <!-- Loading -->
+    @if (loading) {
+
+      <div class="space-y-4">
+
+        @for (item of [1, 2, 3, 4]; track item) {
+
+          <div
+            class="h-36 animate-pulse rounded-3xl
+                   bg-white shadow-soft">
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+
+    <!-- Error -->
+    @if (!loading && error) {
+
+      <div
+        class="rounded-[2rem] border border-red-100
+               bg-white p-12 text-center shadow-soft">
+
+        <div
+          class="mx-auto flex h-16 w-16 items-center justify-center
+                 rounded-full bg-red-50 text-red-500">
+
+          <mat-icon>
+            cloud_off
+          </mat-icon>
+
+        </div>
+
+        <h2
+          class="mt-5 text-xl font-bold text-quickbite-900">
+
+          Orders couldn't be loaded
+
+        </h2>
+
+        <p
+          class="mt-2 text-sm text-quickbite-600">
+
+          Please try again.
+
+        </p>
+
+        <button
+          type="button"
+          (click)="loadOrders()"
+          class="mt-6 rounded-full bg-quickbite-800
+                 px-6 py-3 text-sm font-bold text-white">
+
+          Try again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- Empty -->
+    @if (
+      !loading &&
+      !error &&
+      orders.length === 0
+    ) {
+
+      <div
+        class="rounded-[2rem] border border-quickbite-100
+               bg-white p-12 text-center shadow-soft">
+
+        <div
+          class="mx-auto flex h-20 w-20 items-center justify-center
+                 rounded-full bg-accent-50 text-accent-600">
+
+          <mat-icon class="!h-10 !w-10 !text-[38px]">
+            receipt_long
+          </mat-icon>
+
+        </div>
+
+        <h2
+          class="mt-6 text-2xl font-bold text-quickbite-900">
+
+          No orders yet
+
+        </h2>
+
+        <p
+          class="mx-auto mt-2 max-w-md text-sm leading-6
+                 text-quickbite-600">
+
+          Your completed and active orders will appear here.
+
+        </p>
+
+        <button
+          type="button"
+          (click)="startOrdering()"
+          class="mt-7 rounded-full bg-quickbite-800
+                 px-7 py-3.5 text-sm font-bold text-white">
+
+          Start ordering
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- No matching filter -->
+    @if (
+      !loading &&
+      !error &&
+      orders.length > 0 &&
+      filteredOrders.length === 0
+    ) {
+
+      <div
+        class="rounded-3xl border border-quickbite-100
+               bg-white p-10 text-center shadow-soft">
+
+        <mat-icon
+          class="!h-10 !w-10 !text-[38px] text-quickbite-400">
+
+          filter_alt_off
+
+        </mat-icon>
+
+        <h2
+          class="mt-4 text-lg font-bold text-quickbite-900">
+
+          No matching orders
+
+        </h2>
+
+        <p class="mt-1 text-sm text-quickbite-600">
+          Try another order filter.
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- Orders -->
+    @if (
+      !loading &&
+      !error &&
+      filteredOrders.length > 0
+    ) {
+
+      <div class="space-y-4">
+
+        @for (
+          order of filteredOrders;
+          track order.orderId
+        ) {
+
+          <article
+            class="group rounded-3xl border border-quickbite-100
+                   bg-white p-5 shadow-soft transition
+                   hover:shadow-card sm:p-6">
+
+            <div
+              class="flex flex-col gap-5
+                     lg:flex-row lg:items-center
+                     lg:justify-between">
+
+              <!-- Main -->
+              <div class="min-w-0 flex-1">
+
+                <div
+                  class="flex flex-wrap items-center gap-3">
+
+                  <div
+                    class="flex h-11 w-11 shrink-0 items-center
+                           justify-center rounded-2xl
+                           bg-quickbite-50 text-quickbite-600">
+
+                    <mat-icon>
+                      {{ getStatusIcon(order.status) }}
+                    </mat-icon>
+
+                  </div>
+
+                  <div>
+
+                    <h2
+                      class="font-bold text-quickbite-900">
+
+                      Order #{{ order.orderId | slice:0:8 }}
+
+                    </h2>
+
+                    <p
+                      class="mt-0.5 text-xs text-quickbite-500">
+
+                      {{ formatDate(order.createdAt) }}
+
+                    </p>
+
+                  </div>
+
+                  <span
+                    class="rounded-full px-3 py-1.5 text-xs
+                           font-bold"
+                    [class]="getStatusClass(order.status)">
+
+                    {{ order.status }}
+
+                  </span>
+
+                </div>
+
+
+                <div
+                  class="mt-5 grid gap-3 sm:grid-cols-3">
+
+                  <div>
+
+                    <p
+                      class="text-xs uppercase tracking-wide
+                             text-quickbite-400">
+
+                      Items
+
+                    </p>
+
+                    <p
+                      class="mt-1 text-sm font-semibold
+                             text-quickbite-800">
+
+                      {{ order.items.length }} item(s)
+
+                    </p>
+
+                  </div>
+
+                  <div>
+
+                    <p
+                      class="text-xs uppercase tracking-wide
+                             text-quickbite-400">
+
+                      Payment
+
+                    </p>
+
+                    <p
+                      class="mt-1 text-sm font-semibold
+                             text-quickbite-800">
+
+                      {{ order.paymentStatus }}
+
+                    </p>
+
+                  </div>
+
+                  <div>
+
+                    <p
+                      class="text-xs uppercase tracking-wide
+                             text-quickbite-400">
+
+                      Total
+
+                    </p>
+
+                    <p
+                      class="mt-1 text-sm font-bold
+                             text-quickbite-900">
+
+                      {{ order.totalAmount |
+                         currency:'INR':'symbol':'1.0-0' }}
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Action -->
+              <button
+                type="button"
+                (click)="openOrder(order.orderId)"
+                class="flex shrink-0 items-center justify-center
+                       gap-2 rounded-2xl border border-quickbite-200
+                       bg-white px-5 py-3 text-sm font-bold
+                       text-quickbite-700 transition
+                       hover:bg-quickbite-50">
+
+                View order
+
+                <mat-icon class="!h-5 !w-5 !text-[18px]">
+                  arrow_forward
+                </mat-icon>
+
+              </button>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

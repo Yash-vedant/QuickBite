@@ -1,0 +1,411 @@
+<section class="min-h-[calc(100vh-5rem)] bg-[#f4f1e9] px-4 py-8 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-5xl">
+
+    <div class="mb-8">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-accent-600">
+        Delivery partner
+      </p>
+
+      <h1 class="mt-2 text-3xl font-black tracking-tight text-quickbite-900 sm:text-4xl">
+        Your delivery profile
+      </h1>
+
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-gray-500">
+        Manage your delivery details and control your availability for QuickBite orders.
+      </p>
+    </div>
+
+    <div
+      *ngIf="errorMessage"
+      class="mb-6 rounded-2xl border border-red-100 bg-red-50 px-5 py-4 text-sm font-medium text-red-700"
+    >
+      {{ errorMessage }}
+    </div>
+
+    <div
+      *ngIf="loading"
+      class="flex min-h-[350px] items-center justify-center rounded-4xl bg-white shadow-card"
+    >
+      <div class="text-center">
+        <div
+          class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-quickbite-100 border-t-quickbite-700"
+        ></div>
+
+        <p class="text-sm font-medium text-gray-500">
+          Loading your profile...
+        </p>
+      </div>
+    </div>
+
+    <ng-container *ngIf="!loading">
+
+      <div
+        *ngIf="!profile"
+        class="rounded-4xl bg-white p-6 shadow-card sm:p-8"
+      >
+
+        <div class="mb-8">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-quickbite-100 text-2xl">
+            🛵
+          </div>
+
+          <h2 class="mt-5 text-2xl font-black text-quickbite-900">
+            Create your delivery profile
+          </h2>
+
+          <p class="mt-2 max-w-xl text-sm leading-6 text-gray-500">
+            Add your delivery details before you start accepting QuickBite orders.
+          </p>
+        </div>
+
+        <form
+          [formGroup]="profileForm"
+          (ngSubmit)="saveProfile()"
+          class="space-y-6"
+        >
+
+          <div class="grid gap-6 md:grid-cols-2">
+
+            <div>
+              <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                Full name
+              </label>
+
+              <input
+                type="text"
+                formControlName="fullName"
+                placeholder="Your full name"
+                class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-quickbite-900 outline-none transition focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+              />
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                Phone
+              </label>
+
+              <input
+                type="tel"
+                formControlName="phone"
+                placeholder="Your phone number"
+                class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-quickbite-900 outline-none transition focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+              />
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                Vehicle type
+              </label>
+
+              <select
+                formControlName="vehicleType"
+                class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-quickbite-900 outline-none focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+              >
+                <option
+                  *ngFor="let vehicle of vehicleTypes"
+                  [value]="vehicle"
+                >
+                  {{ getVehicleLabel(vehicle) }}
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                Vehicle number
+                <span class="font-normal text-gray-400">
+                  (optional)
+                </span>
+              </label>
+
+              <input
+                type="text"
+                formControlName="vehicleNumber"
+                placeholder="Vehicle registration number"
+                class="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-quickbite-900 outline-none transition focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+              />
+            </div>
+
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              [disabled]="profileForm.invalid || saving"
+              class="inline-flex min-w-44 items-center justify-center gap-2 rounded-2xl bg-quickbite-700 px-6 py-3 text-sm font-black text-white transition hover:bg-quickbite-800 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span
+                *ngIf="saving"
+                class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+              ></span>
+
+              {{ saving ? 'Creating...' : 'Create profile' }}
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div
+        *ngIf="profile"
+        class="space-y-6"
+      >
+
+        <div class="rounded-4xl bg-white p-5 shadow-card sm:p-7">
+
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+
+            <div class="flex items-center gap-4">
+
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl bg-quickbite-100 text-2xl">
+                🛵
+              </div>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-gray-400">
+                  Delivery partner
+                </p>
+
+                <h2 class="mt-1 text-2xl font-black text-quickbite-900">
+                  {{ profile.fullName }}
+                </h2>
+
+                <p class="mt-1 text-sm text-gray-500">
+                  {{ profile.phone }}
+                </p>
+              </div>
+
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+
+              <span
+                class="rounded-full px-4 py-2 text-sm font-bold"
+                [ngClass]="getStatusClasses(profile.status)"
+              >
+                {{ getStatusLabel(profile.status) }}
+              </span>
+
+              <button
+                *ngIf="!editing"
+                type="button"
+                (click)="startEditing()"
+                class="rounded-2xl bg-quickbite-50 px-5 py-3 text-sm font-black text-quickbite-700 transition hover:bg-quickbite-100"
+              >
+                Edit profile
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          *ngIf="!editing"
+          class="grid gap-5 md:grid-cols-2"
+        >
+
+          <div class="rounded-3xl bg-white p-6 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-gray-400">
+              Vehicle
+            </p>
+
+            <p class="mt-2 text-lg font-black text-quickbite-900">
+              {{ getVehicleLabel(profile.vehicleType) }}
+            </p>
+
+            <p
+              *ngIf="profile.vehicleNumber"
+              class="mt-1 text-sm text-gray-500"
+            >
+              {{ profile.vehicleNumber }}
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-6 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-gray-400">
+              Availability
+            </p>
+
+            <p class="mt-2 text-lg font-black text-quickbite-900">
+              {{ getStatusLabel(profile.status) }}
+            </p>
+
+            <p class="mt-1 text-sm text-gray-500">
+              Change your status when you're ready to receive deliveries.
+            </p>
+          </div>
+
+        </div>
+
+        <div
+          *ngIf="!editing"
+          class="rounded-4xl bg-white p-6 shadow-card sm:p-7"
+        >
+
+          <div class="mb-5">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-gray-400">
+              Availability control
+            </p>
+
+            <h3 class="mt-1 text-xl font-black text-quickbite-900">
+              Choose your current status
+            </h3>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-3">
+
+            <button
+              *ngFor="let status of statuses"
+              type="button"
+              (click)="updateStatus(status)"
+              [disabled]="profile.status === status"
+              class="rounded-2xl border px-4 py-4 text-left transition"
+              [ngClass]="profile.status === status
+                ? 'border-quickbite-300 bg-quickbite-50'
+                : 'border-gray-200 bg-white hover:border-quickbite-200 hover:bg-quickbite-50/50'"
+            >
+
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-black text-quickbite-900">
+                  {{ getStatusLabel(status) }}
+                </span>
+
+                <span
+                  *ngIf="profile.status === status"
+                  class="h-2.5 w-2.5 rounded-full bg-quickbite-600"
+                ></span>
+              </div>
+
+              <p class="mt-2 text-xs leading-5 text-gray-500">
+                {{
+                  status === 'AVAILABLE'
+                    ? 'Ready to accept delivery orders.'
+                    : status === 'BUSY'
+                      ? 'Currently handling an order.'
+                      : 'Do not receive new delivery orders.'
+                }}
+              </p>
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div
+          *ngIf="editing"
+          class="rounded-4xl bg-white p-6 shadow-card sm:p-7"
+        >
+
+          <div class="mb-6">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-gray-400">
+              Profile details
+            </p>
+
+            <h3 class="mt-1 text-xl font-black text-quickbite-900">
+              Update your information
+            </h3>
+          </div>
+
+          <form
+            [formGroup]="profileForm"
+            (ngSubmit)="saveProfile()"
+            class="space-y-6"
+          >
+
+            <div class="grid gap-6 md:grid-cols-2">
+
+              <div>
+                <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                  Full name
+                </label>
+
+                <input
+                  type="text"
+                  formControlName="fullName"
+                  class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+                />
+              </div>
+
+              <div>
+                <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                  Phone
+                </label>
+
+                <input
+                  type="tel"
+                  formControlName="phone"
+                  class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+                />
+              </div>
+
+              <div>
+                <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                  Vehicle type
+                </label>
+
+                <select
+                  formControlName="vehicleType"
+                  class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+                >
+                  <option
+                    *ngFor="let vehicle of vehicleTypes"
+                    [value]="vehicle"
+                  >
+                    {{ getVehicleLabel(vehicle) }}
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label class="mb-2 block text-sm font-bold text-quickbite-900">
+                  Vehicle number
+                </label>
+
+                <input
+                  type="text"
+                  formControlName="vehicleNumber"
+                  class="w-full rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-100"
+                />
+              </div>
+
+            </div>
+
+            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+
+              <button
+                type="button"
+                (click)="cancelEditing()"
+                class="rounded-2xl bg-gray-100 px-6 py-3 text-sm font-black text-gray-600 transition hover:bg-gray-200"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                [disabled]="profileForm.invalid || saving"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-quickbite-700 px-6 py-3 text-sm font-black text-white transition hover:bg-quickbite-800 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span
+                  *ngIf="saving"
+                  class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                ></span>
+
+                {{ saving ? 'Saving...' : 'Save changes' }}
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+</section>

@@ -1,0 +1,357 @@
+<main
+  class="min-h-screen bg-[#f4f1e9]"
+>
+
+  <div
+    class="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]"
+  >
+
+    <!-- Visual side -->
+    <section
+      class="relative hidden overflow-hidden bg-quickbite-900 lg:block"
+    >
+
+      <img
+        src="/assets/images/auth/login-food.jpg.png"
+        alt="Fresh food served by QuickBite"
+        class="absolute inset-0 h-full w-full object-cover opacity-55"
+      />
+
+      <div
+        class="absolute inset-0 bg-[linear-gradient(135deg,rgba(23,40,33,0.98)_0%,rgba(23,40,33,0.72)_55%,rgba(23,40,33,0.25)_100%)]"
+      ></div>
+
+      <div
+        class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent-400/20 blur-3xl"
+      ></div>
+
+      <div
+        class="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-quickbite-400/20 blur-3xl"
+      ></div>
+
+
+      <div
+        class="relative flex min-h-screen flex-col justify-between p-8 xl:p-12"
+      >
+
+        <!-- Logo -->
+        <a
+          routerLink="/"
+          class="group inline-flex w-fit items-center gap-3"
+        >
+
+          <div
+            class="flex h-12 w-12 items-center justify-center rounded-[1.1rem] bg-accent-400 text-quickbite-900 shadow-xl transition duration-300 group-hover:-rotate-3"
+          >
+            <span class="text-xl font-black">Q</span>
+          </div>
+
+          <div>
+
+            <div
+              class="text-xl font-bold tracking-tight text-white"
+            >
+              Quick<span class="text-accent-300">Bite</span>
+            </div>
+
+            <div
+              class="text-[9px] font-bold uppercase tracking-[0.28em] text-white/40"
+            >
+              Eat well. Live well.
+            </div>
+
+          </div>
+
+        </a>
+
+
+        <!-- Main copy -->
+        <div class="max-w-xl pb-10">
+
+          <div
+            class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-semibold text-white/70 backdrop-blur-md"
+          >
+            <span
+              class="h-2 w-2 rounded-full bg-accent-400"
+            ></span>
+
+            Good food starts here.
+          </div>
+
+          <h1
+            class="text-5xl font-bold leading-[1.02] tracking-[-0.05em] text-white xl:text-6xl"
+          >
+            Welcome back.
+            <span class="text-accent-300">
+              Your next bite is waiting.
+            </span>
+          </h1>
+
+          <p
+            class="mt-6 max-w-lg text-base leading-7 text-white/55"
+          >
+            Pick up where you left off. Discover restaurants,
+            reorder favourites and keep your food journey moving.
+          </p>
+
+        </div>
+
+
+        <p class="text-xs text-white/35">
+          © {{ currentYear }} QuickBite
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- Form side -->
+    <section
+      class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:px-12"
+    >
+
+      <div class="w-full max-w-md">
+
+        <!-- Mobile brand -->
+        <div class="mb-10 lg:hidden">
+
+          <a
+            routerLink="/"
+            class="inline-flex items-center gap-3"
+          >
+
+            <div
+              class="flex h-11 w-11 items-center justify-center rounded-[1rem] bg-quickbite-800 text-accent-300"
+            >
+              <span class="font-black">Q</span>
+            </div>
+
+            <div
+              class="text-xl font-bold tracking-tight text-quickbite-900"
+            >
+              Quick<span class="text-accent-600">Bite</span>
+            </div>
+
+          </a>
+
+        </div>
+
+
+        <div>
+
+          <p class="qb-eyebrow">
+            Welcome back
+          </p>
+
+          <h2
+            class="mt-3 text-4xl font-bold tracking-[-0.04em] text-quickbite-900"
+          >
+            Sign in to QuickBite
+          </h2>
+
+          <p class="mt-3 text-sm leading-6 text-slate-500">
+            Access your account and continue exploring great food.
+          </p>
+
+        </div>
+
+
+        <!-- Login form -->
+        <form
+          class="mt-9 space-y-5"
+          [formGroup]="loginForm"
+          (ngSubmit)="submit()"
+          novalidate
+        >
+
+          <!-- Email -->
+          <div>
+
+            <label
+              for="email"
+              class="mb-2 block text-sm font-semibold text-quickbite-800"
+            >
+              Email address
+            </label>
+
+            <div class="relative">
+
+              <mat-icon
+                class="pointer-events-none !absolute !left-4 !top-1/2 !z-10 !-translate-y-1/2 !text-[20px] !text-slate-400"
+              >
+                mail_outline
+              </mat-icon>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="h-14 w-full rounded-xl border border-quickbite-200 bg-white pl-12 pr-4 text-sm text-quickbite-900 outline-none transition placeholder:text-slate-400 focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-500/10"
+                [class.border-red-400]="email.invalid && email.touched"
+              />
+
+            </div>
+
+            @if (email.invalid && email.touched) {
+
+              <p class="mt-2 text-xs font-medium text-red-600">
+
+                @if (email.errors?.['required']) {
+                  Email is required.
+                } @else {
+                  Please enter a valid email address.
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Password -->
+          <div>
+
+            <div class="mb-2 flex items-center justify-between">
+
+              <label
+                for="password"
+                class="text-sm font-semibold text-quickbite-800"
+              >
+                Password
+              </label>
+
+              <button
+                type="button"
+                class="text-xs font-semibold text-quickbite-600 transition hover:text-quickbite-800"
+              >
+                Forgot password?
+              </button>
+
+            </div>
+
+
+            <div class="relative">
+
+              <mat-icon
+                class="pointer-events-none !absolute !left-4 !top-1/2 !z-10 !-translate-y-1/2 !text-[20px] !text-slate-400"
+              >
+                lock_outline
+              </mat-icon>
+
+              <input
+                id="password"
+                [type]="hidePassword ? 'password' : 'text'"
+                formControlName="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                class="h-14 w-full rounded-xl border border-quickbite-200 bg-white pl-12 pr-12 text-sm text-quickbite-900 outline-none transition placeholder:text-slate-400 focus:border-quickbite-500 focus:ring-4 focus:ring-quickbite-500/10"
+                [class.border-red-400]="password.invalid && password.touched"
+              />
+
+              <button
+                type="button"
+                aria-label="Toggle password visibility"
+                (click)="hidePassword = !hidePassword"
+                class="absolute right-2 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition hover:bg-quickbite-50 hover:text-quickbite-700"
+              >
+
+                <mat-icon>
+                  {{ hidePassword ? 'visibility' : 'visibility_off' }}
+                </mat-icon>
+
+              </button>
+
+            </div>
+
+            @if (password.invalid && password.touched) {
+
+              <p class="mt-2 text-xs font-medium text-red-600">
+
+                @if (password.errors?.['required']) {
+                  Password is required.
+                } @else {
+                  Password must contain at least 6 characters.
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            [disabled]="isLoading"
+            class="flex h-14 w-full items-center justify-center rounded-xl bg-quickbite-800 px-5 text-sm font-bold text-white shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-quickbite-700 hover:shadow-card disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+          >
+
+            @if (isLoading) {
+
+              <mat-spinner
+                diameter="22"
+                strokeWidth="3"
+              ></mat-spinner>
+
+            } @else {
+
+              <span>Sign in</span>
+
+              <mat-icon class="!ml-2 !text-[19px]">
+                arrow_forward
+              </mat-icon>
+
+            }
+
+          </button>
+
+        </form>
+
+
+        <!-- Register -->
+        <div
+          class="mt-8 flex items-center gap-4"
+        >
+
+          <div class="h-px flex-1 bg-black/[0.07]"></div>
+
+          <span class="text-xs text-slate-400">
+            New to QuickBite?
+          </span>
+
+          <div class="h-px flex-1 bg-black/[0.07]"></div>
+
+        </div>
+
+
+        <a
+          routerLink="/register"
+          class="mt-5 flex h-13 w-full items-center justify-center rounded-xl border border-quickbite-200 bg-white px-5 py-3.5 text-sm font-bold text-quickbite-800 transition hover:border-quickbite-400 hover:bg-quickbite-50"
+        >
+          Create your account
+        </a>
+
+
+        <p class="mt-8 text-center text-[11px] leading-5 text-slate-400">
+          By continuing, you agree to QuickBite's
+          <a href="#" class="font-semibold text-quickbite-600">
+            Terms
+          </a>
+          and
+          <a href="#" class="font-semibold text-quickbite-600">
+            Privacy Policy
+          </a>.
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>

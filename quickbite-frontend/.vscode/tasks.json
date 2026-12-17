@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"QuickBite - install dependencies","type":"shell","command":"npm ci","problemMatcher":[]},
+    {"label":"QuickBite - Angular","type":"shell","command":"npm start","problemMatcher":[]},
+    {"label":"QuickBite - Docker stack","type":"shell","command":"docker compose -f ../compose.yaml up --build -d --wait","problemMatcher":[]},
+    {"label":"QuickBite - infrastructure","type":"shell","command":"docker compose -f ../compose.yaml up -d --wait postgres redis kafka","problemMatcher":[]}
+  ]
+}

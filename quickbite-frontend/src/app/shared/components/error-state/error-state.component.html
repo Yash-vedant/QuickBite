@@ -1,0 +1,39 @@
+<div
+  class="flex w-full flex-col items-center justify-center rounded-[2rem] border border-red-100 bg-white px-6 py-12 text-center"
+  [class.min-h-[220px]]="compact"
+  [class.min-h-[320px]]="!compact"
+>
+  <div
+    class="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600"
+  >
+    <span class="material-symbols-outlined text-2xl">
+      error_outline
+    </span>
+  </div>
+
+  <h3
+    class="mt-5 text-lg font-extrabold tracking-tight text-slate-900"
+  >
+    {{ title }}
+  </h3>
+
+  <p
+    class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500"
+  >
+    {{ message }}
+  </p>
+
+  @if (actionText) {
+    <button
+      type="button"
+      (click)="onRetry()"
+      class="mt-6 inline-flex items-center gap-2 rounded-xl bg-quickbite-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-quickbite-800"
+    >
+      <span class="material-symbols-outlined text-[18px]">
+        refresh
+      </span>
+
+      {{ actionText }}
+    </button>
+  }
+</div>
